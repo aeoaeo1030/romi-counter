@@ -599,7 +599,8 @@ document.getElementById("runCheckBtn").onclick = () => {
   const charNoSpace = body.replace(/\s+/g, "").length;
   const urlLinks = (body.match(/https?:\/\/[^\s\)]+/g) || []).length;
   const bracketLinks = (body.match(/>>[^<>\n]+<</g) || []).length;
-  const links = Math.max(urlLinks, bracketLinks);
+  const searchIconLinks = (body.match(/🔍/g) || []).length;
+  const links = Math.max(urlLinks, bracketLinks, searchIconLinks);
   const pins = (body.match(/🔍/g) || []).length;
   const stars = (body.match(/\*\*/g) || []).length;
   const formal = (body.match(/[가-힣]+(입니다|합니다|습니다|됩니다|좋습니다)[.!?\s]/g) || []);
@@ -616,7 +617,7 @@ document.getElementById("runCheckBtn").onclick = () => {
     {
       title: "링크 / 🔍 개수",
       val: `링크 ${links}개 · 🔍 ${pins}개`,
-      desc: links >= 6 ? `링크(>> << 포함) ${links}개 적당해요` : `보통 7개 기준 확인해 보세요 (>> << 포함)`,
+      desc: links >= 6 ? `링크(🔍·>> << 포함) ${links}개 적당해요` : `보통 7개 기준 확인해 보세요 (🔍·>> << 포함)`,
       cls: links >= 6 ? "good" : ""
     },
     {
