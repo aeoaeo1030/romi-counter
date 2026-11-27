@@ -1,0 +1,15 @@
+{
+  "name": "ROMI TRIP · 글쓰기 카운터",
+  "short_name": "ROMI TRIP",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#EAE4DC",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "500x500",
+      "type": "image/png"
+    }
+  ]
+}
