@@ -296,7 +296,7 @@
         <div class="stat-sub" id="todayGoalText">목표 2개 중 0개</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">이번 주 (월~일)</div>
+        <div class="stat-label">이번 주 (일~토)</div>
         <div class="stat-val" id="weekCount">0<span>개</span></div>
         <div class="stat-sub" id="weekSub">꾸준히 쌓이는 중</div>
       </div>
@@ -460,10 +460,9 @@ function fmtLocal(x) {
 function getWeekBounds(todayStr) {
   const d = new Date(todayStr + "T00:00:00");
   const day = d.getDay();
-  const diffToMon = (day === 0 ? -6 : 1 - day);
-  const mon = new Date(d); mon.setDate(d.getDate() + diffToMon);
-  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
-  return [fmtLocal(mon), fmtLocal(sun)];
+  const sunStart = new Date(d); sunStart.setDate(d.getDate() - day);
+  const satEnd = new Date(sunStart); satEnd.setDate(sunStart.getDate() + 6);
+  return [fmtLocal(sunStart), fmtLocal(satEnd)];
 }
 function calcStreak(todayStr) {
   let d = new Date(todayStr + "T00:00:00");
