@@ -454,21 +454,23 @@ function getCountForDate(dateStr) {
   const manCount = state.manual[dateStr] || 0;
   return Math.max(0, rssCount + manCount);
 }
+function fmtLocal(x) {
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+}
 function getWeekBounds(todayStr) {
   const d = new Date(todayStr + "T00:00:00");
   const day = d.getDay();
   const diffToMon = (day === 0 ? -6 : 1 - day);
   const mon = new Date(d); mon.setDate(d.getDate() + diffToMon);
   const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
-  const fmt = x => x.toISOString().slice(0, 10);
-  return [fmt(mon), fmt(sun)];
+  return [fmtLocal(mon), fmtLocal(sun)];
 }
 function calcStreak(todayStr) {
   let d = new Date(todayStr + "T00:00:00");
   if (getCountForDate(todayStr) === 0) d.setDate(d.getDate() - 1);
   let streak = 0;
   while (true) {
-    const s = d.toISOString().slice(0, 10);
+    const s = fmtLocal(d);
     if (getCountForDate(s) > 0) { streak++; d.setDate(d.getDate() - 1); } else break;
   }
   return streak;
@@ -487,7 +489,7 @@ function render() {
   let weekCnt = 0;
   let cur = new Date(mon + "T00:00:00");
   const end = new Date(sun + "T00:00:00");
-  while (cur <= end) { weekCnt += getCountForDate(cur.toISOString().slice(0, 10)); cur.setDate(cur.getDate() + 1); }
+  while (cur <= end) { weekCnt += getCountForDate(fmtLocal(cur)); cur.setDate(cur.getDate() + 1); }
   document.getElementById("weekCount").innerHTML = `${weekCnt}<span>개</span>`;
 
   const ym = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}`;
