@@ -1,0 +1,162 @@
+{
+  "updatedAt": "2026-11-28 11:05",
+  "note": "todayromi 기발행 글과 겹치지 않는 오늘의 판매 유력 상품 1~5위 (매일 08:00 자동 업데이트)",
+  "platforms": [
+    {
+      "id": "myrealtrip",
+      "name": "마이리얼트립",
+      "badge": "투어·티켓·특가",
+      "items": [
+        {
+          "rank": 1,
+          "title": "다낭 바나힐 주간/야간 입장권 QR코드 (왕복 케이블카)",
+          "category": "티켓",
+          "price": "특가 (~11/30 프로모션)",
+          "reason": "이미 다낭 항공권 끊은 D-day 결제자가 바로 검색하는 필수 티켓! 투어·티켓 매출 비중 72% 공략 1순위.",
+          "target": "가족(아이) · 커플",
+          "url": "https://www.myrealtrip.com/promotions/now"
+        },
+        {
+          "rank": 2,
+          "title": "신라모노그램 강릉 레지던스 (룸 업그레이드 특가)",
+          "category": "숙소",
+          "price": "108,000원~ (88% 할인, ~11/29)",
+          "reason": "누구나 아는 브랜드 + 10만원대 룸 업그레이드 특가! 11/29 마감임박이라 지금 올리면 전환 타이밍 딱.",
+          "target": "커플 · 가족(아이)",
+          "url": "https://www.myrealtrip.com/promotions/now"
+        },
+        {
+          "rank": 3,
+          "title": "유니버설 스튜디오 할리우드 / 오사카 인기 투어 특가",
+          "category": "투어·티켓",
+          "price": "최대 20~50% 할인전 진행 중",
+          "reason": "일본 투어·티켓 최대 50% 기획전(12/1~7) 앞두고 미리 선점하기 좋은 고전환 카테고리.",
+          "target": "친구 · 커플",
+          "url": "https://www.myrealtrip.com/main/experiences"
+        },
+        {
+          "rank": 4,
+          "title": "푸꾸옥 뉴월드 리조트 (풀빌라 5인 시 1박 11만원~)",
+          "category": "숙소",
+          "price": "1박 11만원대~ (~11/30 특가)",
+          "reason": "12~2월 겨울 성수기 동남아 풀빌라 검색 급증 구간! 4~5인 가족 가성비 포인트가 강력함.",
+          "target": "가족(아이) · 부모님",
+          "url": "https://www.myrealtrip.com/promotions/now"
+        },
+        {
+          "rank": 5,
+          "title": "그랜드 워커힐 서울 (한강뷰 UP + 미니바 무료)",
+          "category": "숙소",
+          "price": "210,000원~ (~11/29 마감)",
+          "reason": "연말 호캉스 검색량 폭발 시즌 + 워커힐 브랜드 특가. 11월 말~12월 서울 호캉스 수요 정조준.",
+          "target": "커플 · 친구",
+          "url": "https://www.myrealtrip.com/promotions/now"
+        }
+      ]
+    },
+    {
+      "id": "yeogi",
+      "name": "여기어때",
+      "badge": "국내숙소·블랙위크",
+      "items": [
+        {
+          "rank": 1,
+          "title": "파르나스 호텔 제주",
+          "category": "숙소 (블랙·5성급)",
+          "price": "353,400원~ (7% 쿠폰 적용가)",
+          "reason": "평점 9.7·블랙위크 특가! 인피니티풀·브랜드 인지도 최상이라 '파르나스 제주 할인/쿠폰' 전환율 최고.",
+          "target": "커플 · 부모님",
+          "url": "https://www.yeogi.com/domestic-accommodations/71362?checkIn=2026-12-15&checkOut=2026-12-16&personal=2"
+        },
+        {
+          "rank": 2,
+          "title": "그랜드 조선 제주",
+          "category": "숙소 (블랙·5성급)",
+          "price": "237,890원~ (반짝특가+2만원 쿠폰)",
+          "reason": "평점 9.6, 온수풀·중문 핵심 입지 + 2만원 쿠폰 체감 할인이 커서 서론 닻내림 효과 쓰기 좋음.",
+          "target": "커플 · 가족(아이)",
+          "url": "https://www.yeogi.com/domestic-accommodations/66687?checkIn=2026-12-15&checkOut=2026-12-16&personal=2"
+        },
+        {
+          "rank": 3,
+          "title": "랜딩관 제주신화월드 호텔앤리조트",
+          "category": "숙소 (블랙·5성급)",
+          "price": "12/15 10만원대~ (블랙위크)",
+          "reason": "신화관·서머셋은 이미 썼으니 랜딩관으로 신화월드 테마파크+가성비 검색 수요를 추가로 잡기 딱 좋음.",
+          "target": "가족(아이) · 커플",
+          "url": "https://www.yeogi.com/domestic-accommodations/48099?checkIn=2026-12-15&checkOut=2026-12-16&personal=2"
+        },
+        {
+          "rank": 4,
+          "title": "글로스터호텔 함덕 (신축 오션뷰 특가)",
+          "category": "숙소 (4성급)",
+          "price": "12/15 반짝특가 + 6% 쿠폰",
+          "reason": "함덕해수욕장 바로 앞 + 가성비 오션뷰 키워드로 겨울 제주 커플/친구 수요가 꾸준함.",
+          "target": "커플 · 친구",
+          "url": "https://www.yeogi.com/domestic-accommodations/90604?checkIn=2026-12-15&checkOut=2026-12-16&personal=2"
+        },
+        {
+          "rank": 5,
+          "title": "탐라스테이 호텔 제주",
+          "category": "숙소 (오션뷰)",
+          "price": "12/15 반짝특가 진행 중",
+          "reason": "애월 해안도로 오션뷰+야외 온수풀 가성비 숙소로 '애월 가성비 숙소' 검색 유입이 탄탄함.",
+          "target": "커플 · 혼자",
+          "url": "https://www.yeogi.com/domestic-accommodations/7040?checkIn=2026-12-15&checkOut=2026-12-16&personal=2"
+        }
+      ]
+    },
+    {
+      "id": "agoda",
+      "name": "아고다",
+      "badge": "해외숙소·메가세일",
+      "items": [
+        {
+          "rank": 1,
+          "title": "신사이바시 아티 인 (Shinsaibashi Arty Inn)",
+          "category": "오사카 숙소",
+          "price": "53,288원~ (80,817원 → 34% 할인)",
+          "reason": "평점 9.1(후기 8,328개) + Go Japan 세일! 5만원대 오사카 도심 가성비라 혼자/친구 타깃 전환 최상.",
+          "target": "혼자 · 친구",
+          "url": "https://www.agoda.com/ko-kr/h30799875/hotel/osaka-jp.html"
+        },
+        {
+          "rank": 2,
+          "title": "호텔 아마넥 오사카 난바 (HOTEL AMANEK)",
+          "category": "오사카 숙소",
+          "price": "80,468원~ (메가세일 할인)",
+          "reason": "도톤보리 바로 앞 8만원대·평점 8.9! 한국인 검색량이 꾸준한 신축급 인기 호텔.",
+          "target": "커플 · 친구",
+          "url": "https://www.agoda.com/ko-kr/hotel-amanek-osaka-namba/hotel/osaka-jp.html"
+        },
+        {
+          "rank": 3,
+          "title": "더 원파이브 오사카 남바 쿠로몬",
+          "category": "오사카 숙소",
+          "price": "79,994원~ (메가세일 할인)",
+          "reason": "후기 7,106개·쿠로몬시장 1분 거리 7만원대! 가성비 3인/친구 여행객에게 잘 먹히는 키워드.",
+          "target": "친구 · 커플",
+          "url": "https://www.agoda.com/ko-kr/hotel-wbf-namba-kuromon_7/hotel/osaka-jp.html"
+        },
+        {
+          "rank": 4,
+          "title": "칸데오 호텔 오사카 난바 (CANDEO HOTELS)",
+          "category": "오사카 숙소 (4성급)",
+          "price": "122,839원~ (메가세일 할인)",
+          "reason": "후기 30,115개! 루프탑 스파·대욕장+신사이바시 위치로 '난바 대욕장 호텔' 검색 1티어.",
+          "target": "커플 · 부모님",
+          "url": "https://www.agoda.com/ko-kr/candeo-hotels-osaka-namba/hotel/osaka-jp.html"
+        },
+        {
+          "rank": 5,
+          "title": "더 원파이브 오사카 신세카이",
+          "category": "오사카 숙소 (3성급)",
+          "price": "50,284원~ (56,943원 → 할인)",
+          "reason": "5만원 초반+츠텐카쿠 바로 옆! 엔화/숙박비 아끼려는 가성비 오사카 자유여행객 타깃으로 좋음.",
+          "target": "혼자 · 친구",
+          "url": "https://www.agoda.com/ko-kr/the-b-osaka-shinsekai-h47780705/hotel/osaka-jp.html"
+        }
+      ]
+    }
+  ]
+}

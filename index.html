@@ -231,6 +231,25 @@
   .check-box-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   .check-box-val { font-size: 15px; font-weight: 700; color: var(--ink); }
   .check-box-desc { font-size: 12px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+
+  /* Picks Tab */
+  .picks-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pf-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; color: var(--muted); }
+  .pf-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pick-group { margin-bottom: 18px; }
+  .pick-group-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pick-group-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .pick-group-badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: #9A5533; font-weight: 700; }
+  .pick-card { background: #FAF8F5; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .pick-rank { width: 28px; height: 28px; border-radius: 9px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .pick-rank.r1 { background: #D96B43; }
+  .pick-body { flex: 1; min-width: 0; }
+  .pick-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
+  .pick-meta { font-size: 12px; color: #9A5533; font-weight: 600; margin-bottom: 5px; }
+  .pick-reason { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+  .pick-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .pick-target { font-size: 11px; padding: 3px 8px; border-radius: 8px; background: #EFEAE2; color: #5C5349; font-weight: 600; }
+  .pick-link { font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 8px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -238,6 +257,7 @@
   <div class="tabs">
     <button class="tab-btn active" data-tab="counter">📊 발행 카운터</button>
     <button class="tab-btn" data-tab="checker">🔍 글 점검기</button>
+    <button class="tab-btn" data-tab="picks">🔥 오늘의 추천</button>
   </div>
 
   <!-- TAB 1: COUNTER -->
@@ -349,6 +369,29 @@
 
         <div class="check-grid" id="checkGrid"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PICKS -->
+  <div class="view-section" id="tab-picks">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"><span class="romi">ROMI</span> <span class="trip">PICKS</span></div>
+        <div class="subtitle" id="picksUpdated">매일 아침 8시 · 추추가 뽑은 판매 유력 1~5위</div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="reloadPicksBtn">🔄 새로고침</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="picks-filter" id="picksFilter">
+        <button class="pf-btn active" data-pf="all">전체 보기</button>
+        <button class="pf-btn" data-pf="myrealtrip">마이리얼트립</button>
+        <button class="pf-btn" data-pf="yeogi">여기어때</button>
+        <button class="pf-btn" data-pf="agoda">아고다</button>
+      </div>
+      <div id="picksContainer">불러오는 중...</div>
     </div>
   </div>
 </div>
@@ -643,6 +686,62 @@ document.getElementById("runCheckBtn").onclick = () => {
   `).join("");
   document.getElementById("checkResult").style.display = "block";
 };
+
+// Picks Logic
+let picksData = null;
+let picksFilter = "all";
+
+async function loadPicks() {
+  const container = document.getElementById("picksContainer");
+  try {
+    const res = await fetch("./picks.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("fetch failed");
+    picksData = await res.json();
+    document.getElementById("picksUpdated").textContent =
+      `업데이트: ${picksData.updatedAt || "-"} · ${picksData.note || "매일 08:00 갱신"}`;
+    renderPicks();
+  } catch (e) {
+    container.innerHTML = `<div style="font-size:13px; color:var(--muted); padding:20px 0;">추천 목록을 불러오지 못했어요. 새로고침을 눌러주세요!</div>`;
+  }
+}
+
+function renderPicks() {
+  if (!picksData) return;
+  const list = (picksData.platforms || []).filter(p => picksFilter === "all" || p.id === picksFilter);
+  document.getElementById("picksContainer").innerHTML = list.map(p => `
+    <div class="pick-group">
+      <div class="pick-group-head">
+        <div class="pick-group-title">${p.name} TOP 5</div>
+        <div class="pick-group-badge">${p.badge}</div>
+      </div>
+      ${p.items.map(item => `
+        <div class="pick-card">
+          <div class="pick-rank ${item.rank === 1 ? "r1" : ""}">${item.rank}</div>
+          <div class="pick-body">
+            <div class="pick-title">${item.title}</div>
+            <div class="pick-meta">${item.category} · ${item.price}</div>
+            <div class="pick-reason">${item.reason}</div>
+            <div class="pick-foot">
+              <span class="pick-target">추천 타깃: ${item.target}</span>
+              <a class="pick-link" href="${item.url}" target="_blank" rel="noopener">상품 페이지 열기 →</a>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".pf-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".pf-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    picksFilter = btn.dataset.pf;
+    renderPicks();
+  };
+});
+document.getElementById("reloadPicksBtn").onclick = loadPicks;
+loadPicks();
 </script>
 </body>
 </html>
