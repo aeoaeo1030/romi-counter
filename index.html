@@ -251,6 +251,12 @@
   .pick-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .pick-target { font-size: 11px; padding: 3px 8px; border-radius: 8px; background: #EFEAE2; color: #5C5349; font-weight: 600; }
   .pick-link { font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 8px; }
+  .pick-draft-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .pd-btn { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; }
+  .pd-btn:hover { border-color: var(--accent); color: #9A5533; }
+  .pd-btn.copy { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pick-draft { margin: 10px 0 0; padding: 12px; background: #fff; border: 1px dashed var(--line); border-radius: 10px; font-family: inherit; font-size: 12.5px; line-height: 1.65; color: #443C33; white-space: pre-wrap; word-break: keep-all; max-height: 440px; overflow-y: auto; }
+  .pick-draft[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -692,6 +698,7 @@ document.getElementById("runCheckBtn").onclick = () => {
 // Picks Logic
 let picksData = null;
 let picksFilter = "all";
+let pitchDrafts = [];
 
 async function loadPicks() {
   const container = document.getElementById("picksContainer");
@@ -709,6 +716,7 @@ async function loadPicks() {
 
 function renderPicks() {
   if (!picksData) return;
+  pitchDrafts = [];
   const list = (picksData.platforms || []).filter(p => picksFilter === "all" || p.id === picksFilter);
   document.getElementById("picksContainer").innerHTML = list.map(p => `
     <div class="pick-group">
@@ -716,8 +724,14 @@ function renderPicks() {
         <div class="pick-group-title">${p.name} TOP 5</div>
         <div class="pick-group-badge">${p.badge}</div>
       </div>
-      ${p.items.map(item => `
-        <a class="pick-card" href="${item.url}" target="_blank" rel="noopener">
+      ${p.items.map(item => {
+        let dataAttr = "";
+        if (item.draft) {
+          dataAttr = ` data-draft-idx="${pitchDrafts.length}"`;
+          pitchDrafts.push(item.draft);
+        }
+        return `
+        <a class="pick-card" href="${item.url}" target="_blank" rel="noopener"${dataAttr}>
           <div class="pick-rank ${item.rank === 1 ? "r1" : ""}">${item.rank}</div>
           <div class="pick-body">
             <div class="pick-title">${item.title}</div>
@@ -727,11 +741,67 @@ function renderPicks() {
               <span class="pick-target">추천 타깃: ${item.target}</span>
               <span class="pick-link">바로 열기 →</span>
             </div>
+            ${item.draft ? `<div class="pick-draft-actions">
+              <button type="button" class="pd-btn" onclick="return toggleDraft(event, this)">📝 원고 보기</button>
+              <button type="button" class="pd-btn copy" onclick="return copyDraft(event, this)">📋 원고 복사</button>
+            </div>
+            <pre class="pick-draft" hidden></pre>` : ""}
           </div>
-        </a>
-      `).join("")}
+        </a>`;
+      }).join("")}
     </div>
   `).join("");
+
+  // 버튼 클릭이 카드 링크로 번지지 않도록, 원고 본문은 textContent로 채운다
+  document.querySelectorAll(".pick-card[data-draft-idx]").forEach(card => {
+    const i = Number(card.dataset.draftIdx);
+    const pre = card.querySelector(".pick-draft");
+    if (pre && pitchDrafts[i]) pre.textContent = pitchDrafts[i];
+  });
+}
+
+function toggleDraft(e, btn) {
+  e.preventDefault();
+  e.stopPropagation();
+  const box = btn.closest(".pick-body");
+  const pre = box ? box.querySelector(".pick-draft") : null;
+  if (!pre) return false;
+  const open = pre.hasAttribute("hidden");
+  if (open) { pre.removeAttribute("hidden"); btn.textContent = "📝 원고 접기"; }
+  else { pre.setAttribute("hidden", ""); btn.textContent = "📝 원고 보기"; }
+  return false;
+}
+
+function copyDraft(e, btn) {
+  e.preventDefault();
+  e.stopPropagation();
+  const box = btn.closest(".pick-body");
+  const pre = box ? box.querySelector(".pick-draft") : null;
+  if (!pre) return false;
+  const text = (pre.textContent || "").trim();
+  const done = () => {
+    btn.textContent = "복사됨!";
+    setTimeout(() => { btn.textContent = "📋 원고 복사"; }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+  } else {
+    fallbackCopy(text);
+    done();
+  }
+  return false;
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); } catch (err) {}
+  document.body.removeChild(ta);
 }
 
 document.querySelectorAll(".pf-btn").forEach(btn => {
