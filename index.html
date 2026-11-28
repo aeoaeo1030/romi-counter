@@ -257,6 +257,105 @@
   .pd-btn.copy { background: var(--ink); color: #fff; border-color: var(--ink); }
   .pick-draft { margin: 10px 0 0; padding: 12px; background: #fff; border: 1px dashed var(--line); border-radius: 10px; font-family: inherit; font-size: 12.5px; line-height: 1.65; color: #443C33; white-space: pre-wrap; word-break: keep-all; max-height: 440px; overflow-y: auto; }
   .pick-draft[hidden] { display: none; }
+
+  /* Season Tab (월별 인기 상품) */
+  .panel-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .rev-src { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .rev-hero {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; justify-content: space-between;
+    background: linear-gradient(135deg, var(--peach-soft) 0%, var(--blue-soft) 100%);
+    border: 1px solid #EFE2D8; border-radius: 18px; padding: 18px 20px; margin-bottom: 12px;
+  }
+  .rev-hero-label { font-size: 12.5px; font-weight: 700; color: #9A6A4E; }
+  .rev-hero-val { font-size: 36px; font-weight: 700; color: #513A2C; letter-spacing: -1.2px; line-height: 1.1; margin-top: 2px; }
+  .rev-hero-val span { font-size: 17px; font-weight: 600; margin-left: 3px; }
+  .rev-hero-sub { font-size: 12px; color: #8A6A55; margin-top: 5px; }
+  .rev-side {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 138px;
+    background: rgba(255,255,255,0.75); border-radius: 13px; padding: 10px 14px; font-size: 12px; color: #6B5344;
+  }
+  .rev-side b { font-size: 17px; font-weight: 700; color: #513A2C; margin-right: 2px; }
+
+  .rev-months { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .rev-month { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #FAF8F5; }
+  .rev-month.on { background: #fff; border-color: #EFD8C9; box-shadow: 0 3px 12px rgba(194,107,70,0.07); }
+  .rev-month.pending {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    border-style: dashed; background: transparent; color: var(--muted); font-size: 11.5px; line-height: 1.55;
+  }
+  .rm-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .rm-val { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--ink); }
+  .rm-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .rev-rows { display: flex; flex-direction: column; gap: 9px; }
+  .rev-row { display: grid; grid-template-columns: 64px 1fr 96px; align-items: center; gap: 10px; }
+  .rev-row-date { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .rev-row-date small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .rev-track { height: 13px; border-radius: 99px; background: #F2EDE6; overflow: hidden; }
+  .rev-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #F3B89A, #E39A76); }
+  .rev-row-amt { text-align: right; font-size: 12.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .rev-row-amt small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .rev-note {
+    margin-top: 14px; font-size: 12px; line-height: 1.72; color: #7A6350; word-break: keep-all;
+    background: var(--amber-soft); border: 1px solid #F1E2C4; border-radius: 12px; padding: 10px 13px;
+  }
+  .rev-note b { font-weight: 700; }
+
+  .season-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .sf-btn {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-family: inherit; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .sf-btn:hover { border-color: #D9CBBE; }
+  .sf-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .sf-btn.hot { background: var(--peach-soft); border-color: #F0D3C3; color: #C26B46; }
+  .sf-btn.hot.active { background: #D96B43; border-color: #D96B43; color: #fff; }
+  .sf-break { flex-basis: 100%; height: 0; }
+
+  .srow {
+    display: grid; grid-template-columns: 96px 1fr 1fr 1fr; gap: 10px; align-items: start;
+    padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: #FAF8F5;
+    margin-bottom: 8px; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+  }
+  .srow:hover { border-color: #D9CBBE; background: #fff; }
+  .srow.now { background: linear-gradient(135deg, #FFF7F2, #F6FBFD); border-color: #F0D3C3; }
+  .srow-month b { font-size: 14px; color: var(--ink); }
+  .srow-month span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .srow-cell { font-size: 11.5px; color: #4A423A; line-height: 1.55; word-break: keep-all; }
+  .srow-cell i {
+    display: inline-block; font-style: normal; font-size: 10px; font-weight: 700; color: #9A5533;
+    background: #F7EDE5; padding: 1px 5px; border-radius: 5px; margin-right: 4px; vertical-align: 1px;
+  }
+  .srow-hint { font-size: 11.5px; color: var(--muted); padding: 4px 2px 0; }
+  @media (max-width: 720px) {
+    .srow { grid-template-columns: 1fr; gap: 5px; }
+    .srow-month { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .srow-month span { margin-top: 0; }
+  }
+
+  .scard { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+  .scard-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 15px 18px; background: var(--oat); }
+  .scard-num { font-size: 30px; font-weight: 700; letter-spacing: -1.2px; line-height: 1; color: var(--ink); }
+  .scard-num span { font-size: 14px; font-weight: 700; margin-left: 2px; }
+  .scard-theme { font-size: 13px; font-weight: 700; color: #6B5B4D; }
+  .scard-badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #D96B43; color: #fff; }
+  .scard-body { padding: 14px 16px 16px; }
+  .scard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 700px) { .scard-grid { grid-template-columns: 1fr; } }
+  .scard-grid .full { grid-column: 1 / -1; }
+  .sblock { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #FAF8F5; }
+  .sblock.gold { background: var(--peach-soft); border-color: #F0D3C3; }
+  .sblock-title { font-size: 12.5px; font-weight: 700; color: #8A6A55; margin-bottom: 7px; }
+  .sline { font-size: 12.5px; line-height: 1.68; color: #443C33; margin-bottom: 4px; word-break: keep-all; }
+  .sline:last-child { margin-bottom: 0; }
+  .sline b { display: inline-block; min-width: 30px; font-size: 11px; font-weight: 700; color: #9A5533; margin-right: 6px; }
+  .sline b.w76 { min-width: 74px; }
+
+  @media (max-width: 560px) {
+    .tabs { flex-wrap: wrap; }
+    .tab-btn { flex: 1 1 calc(50% - 4px); font-size: 13px; padding: 10px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -265,6 +364,7 @@
     <button class="tab-btn active" data-tab="counter">📊 발행 카운터</button>
     <button class="tab-btn" data-tab="checker">🔍 글 점검기</button>
     <button class="tab-btn" data-tab="picks">🔥 오늘의 추천</button>
+    <button class="tab-btn" data-tab="season">📅 월별 인기 상품</button>
   </div>
 
   <!-- TAB 1: COUNTER -->
@@ -399,6 +499,36 @@
         <button class="pf-btn" data-pf="agoda">아고다</button>
       </div>
       <div id="picksContainer">불러오는 중...</div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SEASON -->
+  <div class="view-section" id="tab-season">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"><span class="romi">ROMI</span> <span class="trip">SEASON</span></div>
+        <div class="subtitle">월별 잘 팔리는 여행 상품 &amp; 포스팅 골든타임 캘린더</div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-soft" id="hotSeasonBtn">🔥 지금 시즌 보기</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-head">
+        <div class="panel-title">💰 내 실제 수익 누적</div>
+        <span class="rev-src">세시간전 실적 · todayromi</span>
+      </div>
+      <div id="revBody"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🗓️ 1~12월 인기 상품 &amp; 골든타임</div>
+        <span class="panel-hint">월을 누르면 자세히 보여드려요</span>
+      </div>
+      <div class="season-filter" id="seasonFilter"></div>
+      <div id="seasonBody"></div>
     </div>
   </div>
 </div>
@@ -814,6 +944,304 @@ document.querySelectorAll(".pf-btn").forEach(btn => {
 });
 document.getElementById("reloadPicksBtn").onclick = loadPicks;
 loadPicks();
+
+// ===== Season Tab: 내 실제 수익 + 월별 인기 상품 캘린더 =====
+const REVENUE = {
+  capturedAt: "2026-11-26",
+  months: [
+    {
+      label: "2026년 11월",
+      count: 17,
+      gross: 95416,
+      fee: 3146,
+      net: 92270,
+      days: [
+        { date: "11/11", count: 4, amount: 18000, note: "비에이 버스투어 첫 수익" },
+        { date: "11/23", count: 10, amount: 25231, note: "" },
+        { date: "11/24", count: 3, amount: 52185, note: "건당 최고 17,395원" }
+      ]
+    }
+  ]
+};
+
+function won(n) { return Number(n).toLocaleString("ko-KR"); }
+
+function renderRevenue() {
+  const box = document.getElementById("revBody");
+  const months = REVENUE.months;
+  const total = months.reduce((s, m) => s + m.gross, 0);
+  const cnt = months.reduce((s, m) => s + m.count, 0);
+  const net = months.reduce((s, m) => s + m.net, 0);
+  const fee = months.reduce((s, m) => s + m.fee, 0);
+  const avg = cnt ? Math.round(total / cnt) : 0;
+  const allDays = months.flatMap(m => m.days);
+  const maxDay = Math.max.apply(null, allDays.map(d => d.amount).concat([1]));
+  const latest = months[months.length - 1] || { label: "-" };
+
+  const monthCards = months.map(m => `
+    <div class="rev-month on">
+      <div class="rm-label">${m.label}</div>
+      <div class="rm-val">${won(m.gross)}원</div>
+      <div class="rm-sub">${m.count}건 · 정산 예상 ${won(m.net)}원</div>
+    </div>`).join("") + `
+    <div class="rev-month pending">다음 정산표를<br/>기다리는 중이에요</div>`;
+
+  const rows = allDays.map(d => `
+    <div class="rev-row">
+      <div class="rev-row-date">${d.date}<small>${d.count}건</small></div>
+      <div class="rev-track"><div class="rev-fill" style="width:${Math.max(6, Math.round(d.amount / maxDay * 100))}%"></div></div>
+      <div class="rev-row-amt">${won(d.amount)}원<small>${d.note || "건당 " + won(Math.round(d.amount / d.count)) + "원"}</small></div>
+    </div>`).join("");
+
+  box.innerHTML = `
+    <div class="rev-hero">
+      <div>
+        <div class="rev-hero-label">누적 수익 · ${latest.label} 기준</div>
+        <div class="rev-hero-val">${won(total)}<span>원</span></div>
+        <div class="rev-hero-sub">정산 예상 ${won(net)}원 · 제세공과금 ${won(fee)}원</div>
+      </div>
+      <div class="rev-side">
+        <div><b>${cnt}</b>건 결제</div>
+        <div><b>${won(avg)}</b>원 건당 평균</div>
+      </div>
+    </div>
+    <div class="rev-months">${monthCards}</div>
+    <div class="rev-rows">${rows}</div>
+    <div class="rev-note">
+      📌 세시간전 [예상 수익 현황]은 <b>매주 수요일</b>에 전주(월~일) 내역으로 갱신돼요(제휴사 반영이 늦으면 목요일 오전 확인).
+      주간·월간 정산표 캡처를 보내주시면 <b>도시·상품별 실적</b>이 여기에 계속 누적됩니다.
+      <br/><span style="color:#A08B74;">집계 기준: ${REVENUE.capturedAt} 캡처 · ${allDays[0].date}~${allDays[allDays.length - 1].date}</span>
+    </div>`;
+}
+
+const SEASON_DATA = [
+  {
+    m: 1, theme: "겨울 성수기 · 방학",
+    dom: "강원 스키장(용평·하이원·알펜시아) · 겨울 바다 강릉·속초 · 제주 겨울 · 온천(이천·아산)",
+    ovs: "삿포로·홋카이도 · 오사카·도쿄 · 베트남(나트랑·다낭·푸꾸옥) · 태국 · 괌·사이판",
+    stay: "스키 리조트·콘도 · 온천 호텔·료칸 · 동남아 풀빌라·리조트",
+    tour: "스키 리프트권·장비 렌탈 · 온천·스파 · 삿포로 비에이·시라카와고 버스투어",
+    pkg: "겨울방학 가족 패키지 · 2월 설 연휴 패키지 · 동남아 자유여행(에어텔)",
+    gold: "1월 초~중순에 2월 설 연휴·겨울방학 막차 글을 올리세요. 설 연휴 상품은 11~12월에 거의 마감되니 '잔여석·막판 특가' 각도가 잘 통해요.",
+    tip: "리프트권은 날짜 지정 상품이 많아요. 제목에 '○○ 스키장 리프트권 가격'처럼 가격 키워드를 붙이면 예약 전환이 좋아요.",
+    shortRegion: "강원 스키장·강릉 / 삿포로·베트남",
+    shortProduct: "스키 리프트권·료칸 / 설 연휴 패키지",
+    shortGold: "2월 설 연휴·방학 막차"
+  },
+  {
+    m: 2, theme: "겨울 끝 · 봄 준비",
+    dom: "제주 유채꽃 시작(2월 말) · 스키 막바지 · 졸업·개학 전 가족 여행",
+    ovs: "삿포로 눈축제 · 대만(온천·천등) · 베트남·태국 건기 절정 · 괌·사이판",
+    stay: "스키 리조트 · 일본·대만 온천 호텔 · 괌 리조트",
+    tour: "눈축제·설경 투어 · 대만 예스폭지·가오슝 버스투어 · 유심·이심",
+    pkg: "4월 벚꽃 얼리버드 패키지 · 가족 패키지",
+    gold: "2월은 4월 벚꽃 예약이 몰리는 달이에요. 벚꽃 시즌 상품 글을 2월 안에 올려야 3월 검색 폭발을 탈 수 있어요.",
+    tip: "벚꽃은 해마다 개화 시기가 달라서 '3월 말~4월 초'처럼 범위로 쓰고, 취소 가능 여부를 본문에 넣으면 예약이 붙어요.",
+    shortRegion: "제주 유채꽃 / 삿포로 눈축제·대만",
+    shortProduct: "리조트·료칸 / 벚꽃 얼리버드",
+    shortGold: "4월 벚꽃 얼리버드"
+  },
+  {
+    m: 3, theme: "봄 · 벚꽃 시즌",
+    dom: "제주 유채꽃·벚꽃 · 진해 군항제 · 경주 벚꽃 · 광양 매화",
+    ovs: "일본 벚꽃(규슈·도쿄·교토) · 대만 벚꽃 · 중국 장자제·계림",
+    stay: "경주·진해·제주 벚꽃 명소 근처 호텔 · 교토·오사카 숙소",
+    tour: "벚꽃 버스투어 · 꽃놀이 당일 투어 · 유심·이심",
+    pkg: "벚꽃 패키지 · 5월 가정의 달 패키지",
+    gold: "3월 중순까지가 벚꽃 글의 마지막 타이밍이에요. 같은 시기에 5월 가정의 달·6월 초여름 글을 같이 시작하세요.",
+    tip: "벚꽃 글은 '지역+명소' 조합이 핵심이에요. '진해 벚꽃 명소', '경주 벚꽃 코스'처럼 장소를 붙여야 상위에 빨리 붙어요.",
+    shortRegion: "진해·경주·제주 / 일본 벚꽃",
+    shortProduct: "벚꽃 호텔·버스투어 / 꽃놀이 패키지",
+    shortGold: "벚꽃 막차 + 5월 가정의 달"
+  },
+  {
+    m: 4, theme: "봄 절정 · 여름 준비",
+    dom: "진해·경주·여의도 벚꽃 · 제주 봄 · 남해·통영 봄바다",
+    ovs: "일본 벚꽃 절정(도쿄·교토·오사카) · 대만 · 중국 · 유럽 봄",
+    stay: "교토·오사카·도쿄 호텔 · 국내 봄 여행 호텔·펜션",
+    tour: "벚꽃·꽃놀이 투어 · 교토 북부 버스투어 · 유심",
+    pkg: "5월 가정의 달 패키지 · 6월 초여름 · 유럽 패키지",
+    gold: "4월은 7~8월 여름휴가 얼리버드 시작이에요. 풀빌라·워터파크·리조트 글을 지금 올려야 성수기 전에 검색에 잡혀요.",
+    tip: "4월 말~5월 초 일본 골든위크는 가격이 크게 올라요. '5월 초 오사카' 글엔 가격 상승을 미리 알려주면 신뢰가 쌓여요.",
+    shortRegion: "경주·여의도 / 교토·도쿄 벚꽃",
+    shortProduct: "벚꽃 투어·호텔 / 유럽 패키지",
+    shortGold: "7~8월 여름 얼리버드 시작"
+  },
+  {
+    m: 5, theme: "가정의 달 · 초여름",
+    dom: "가평·양평 근교 풀빌라·펜션 · 캠핑 · 제주 · 워터파크 개장 초",
+    ovs: "유럽(5월 최적기) · 동남아 우기 전 · 일본(골든위크 지나면 저렴)",
+    stay: "풀빌라·독채 펜션 · 온수 수영장 리조트 · 유럽 호텔",
+    tour: "워터파크·스파 · 테마파크 · 유럽 현지투어",
+    pkg: "효도 여행(부모님) 패키지 · 유럽 패키지 · 가족 호캉스",
+    gold: "5월 초까지 가정의 달 글(부모님·아이)을 마무리하고, 중순부터 7~8월 여름휴가 글을 본격적으로 올리세요.",
+    tip: "'부모님 모시고' 타깃이 전환이 잘 붙는 시기예요. 3대 여행·효도 패키지 각도로 묶어보세요.",
+    shortRegion: "가평·양평 풀빌라 / 유럽·동남아",
+    shortProduct: "독채 펜션·워터파크 / 효도 패키지",
+    shortGold: "가정의 달 마무리 → 여름휴가"
+  },
+  {
+    m: 6, theme: "초여름 · 장마 전",
+    dom: "장마 전 제주·동해 · 워터파크 · 계곡",
+    ovs: "발리·나트랑·다낭(우기 시작, 가격 내려감) · 홋카이도 · 괌",
+    stay: "워터파크 호텔 · 풀빌라 · 리조트",
+    tour: "호핑투어 · 워터파크·아쿠아리움 · 버스투어",
+    pkg: "여름휴가 패키지 · 추석 패키지(얼리)",
+    gold: "6월은 7~8월 성수기 막차 + 9월 추석·10월 단풍 글 시작이에요. 성수기 숙소는 6월이면 이미 오르기 시작해요.",
+    tip: "우기 동남아는 '저렴한 대신 비가 온다'를 숨기지 말고 실내 위주 일정과 같이 소개하면 오히려 잘 팔려요.",
+    shortRegion: "제주·동해 / 발리·나트랑·홋카이도",
+    shortProduct: "워터파크 호텔·풀빌라 / 호핑투어",
+    shortGold: "성수기 막차 + 추석·단풍 준비"
+  },
+  {
+    m: 7, theme: "여름 성수기",
+    dom: "해수욕장(동해·남해·제주) · 워터파크 · 계곡",
+    ovs: "발리(건기 절정) · 나트랑·다낭·푸꾸옥 · 사이판·괌 · 홋카이도 라벤더 · 오키나와",
+    stay: "오션뷰 리조트 · 풀빌라 · 워터파크 호텔",
+    tour: "호핑투어 · 스노쿨링 · 워터파크 · 라벤더 투어",
+    pkg: "여름휴가 패키지 · 동남아 자유여행",
+    gold: "7월은 8월 막판 수요 + 9~10월 추석·단풍 글을 쓸 때예요. 여름 글은 늦어도 7월 초까지는 올려야 해요.",
+    tip: "성수기엔 항공권이 비싸서 '항공+숙소'보다 '숙소만' 글이 오히려 잘 팔리는 시기예요.",
+    shortRegion: "동해·남해·제주 / 발리·다낭·괌",
+    shortProduct: "오션뷰 리조트·풀빌라 / 호핑투어",
+    shortGold: "8월 막판 + 추석·단풍"
+  },
+  {
+    m: 8, theme: "극성수기 · 가을 준비",
+    dom: "극성수기 해수욕장 · 워터파크 · 캠핑",
+    ovs: "동남아 · 홋카이도 · 괌·사이판 · 유럽(8월 휴가철)",
+    stay: "리조트 · 풀빌라 · 오션뷰 호텔",
+    tour: "호핑투어 · 테마파크 · 시내투어",
+    pkg: "추석 패키지 · 10월 단풍 패키지 · 연말 패키지(얼리)",
+    gold: "8월 중순부터 10월 단풍·11월 연말·12월 크리스마스 글을 올리세요. 추석 연휴 상품은 8월이면 거의 마감돼요.",
+    tip: "추석은 '연휴 3~4일' 일정이 핵심이에요. '추석 연휴 ○박○일'로 제목을 잡으면 검색이 잘 붙어요.",
+    shortRegion: "극성수기 해수욕장 / 동남아·괌",
+    shortProduct: "리조트·풀빌라 / 추석 패키지",
+    shortGold: "10월 단풍·12월 연말"
+  },
+  {
+    m: 9, theme: "추석 · 초가을",
+    dom: "추석 연휴 국내 여행 · 억새(9월 말) · 초가을 바다",
+    ovs: "일본 가을 · 유럽 단풍 시작 · 중국",
+    stay: "리조트 · 한옥·호텔 · 온천",
+    tour: "단풍·억새 투어 · 버스투어 · 유심",
+    pkg: "추석 패키지 · 10월 단풍 패키지 · 연말 패키지",
+    gold: "9월은 10~11월 단풍·온천과 12월 연말 글을 준비하는 달이에요. 단풍은 9월 말~10월 초에 검색이 확 올라요.",
+    tip: "단풍 글엔 산별 '절정 시기' 표를 넣어보세요. 체류 시간이 길어지고 예약으로 이어지기 쉬워요.",
+    shortRegion: "추석 국내·억새 / 일본·유럽",
+    shortProduct: "리조트·한옥 / 추석·단풍 패키지",
+    shortGold: "10~11월 단풍 + 12월 연말"
+  },
+  {
+    m: 10, theme: "단풍 · 연말 준비",
+    dom: "설악산·내장산 단풍 · 전주·경주 · 온천",
+    ovs: "일본 단풍(홋카이도 10월·교토 11월) · 유럽",
+    stay: "단풍 명소 근처 호텔 · 온천 호텔·료칸",
+    tour: "단풍 버스투어 · 온천·스파 · 크리스마스 마켓(유럽)",
+    pkg: "연말 호캉스 · 12월 패키지 · 해돋이 패키지",
+    gold: "10월 중순부터 12월 연말·크리스마스·1월 해돋이 글을 올리세요. 11월 블랙프라이데이 특가 글도 미리 준비하면 좋아요.",
+    tip: "연말 호캉스는 '12월 24~31일 가격'을 미리 실측해 표로 넣으면 예약 전환이 강해요.",
+    shortRegion: "설악산·내장산 단풍 / 교토 단풍",
+    shortProduct: "온천 호텔·료칸 / 단풍 버스투어",
+    shortGold: "12월 연말·1월 해돋이"
+  },
+  {
+    m: 11, theme: "블랙프라이데이 · 연말 특가",
+    dom: "단풍 막바지 · 연말 호캉스 예약 · 온천",
+    ovs: "블프 항공·호텔 특가 · 일본 단풍(교토 11월 중순) · 동남아 건기 시작 · 크리스마스 마켓",
+    stay: "연말 호캉스 호텔 · 료칸 · 동남아 리조트",
+    tour: "크리스마스 마켓 투어 · 버스투어 · 스키 리프트권",
+    pkg: "연말·크리스마스 패키지 · 1~2월 겨울 패키지",
+    gold: "11월 초~중순이 12월 글의 마지막 골든타임이에요. 블프 특가는 11월 넷째 주에 '특가 모음' 글로 묶어 올리세요.",
+    tip: "블프는 가격이 계속 바뀌어서 '실시간 최저가'보다 '쿠폰·혜택 정리' 각도가 오래 살아남아요.",
+    shortRegion: "단풍 막바지·연말 호캉스 / 교토·동남아",
+    shortProduct: "호캉스 호텔·료칸 / 블프 특가",
+    shortGold: "12월 글 마지막 타이밍"
+  },
+  {
+    m: 12, theme: "연말 · 겨울 성수기",
+    dom: "연말 호캉스(서울·부산) · 스키장 · 제주 겨울 · 해돋이 명소",
+    ovs: "삿포로·비에이 버스투어 · 홋카이도 설경 · 일본 온천 료칸 · 동남아 풀빌라 · 크리스마스 마켓(대만·유럽)",
+    stay: "온천 료칸 · 동남아 풀빌라 · 연말 호캉스 호텔 · 스키 리조트",
+    tour: "비에이·시라카와고 버스투어 · 스키 리프트권 · 크리스마스 마켓 투어 · 유심·이심",
+    pkg: "1~2월 겨울방학 패키지 · 설 연휴 패키지 · 연말 자유여행",
+    gold: "지금은 1~2월 겨울방학·설 연휴와 3월 벚꽃 얼리버드 글을 올릴 때예요. 12월 중순이 지나면 연말 상품은 마감돼요.",
+    tip: "12월 24~31일은 가격이 2~3배 뛰어요. '12월 초·1월 초 가격'을 같이 보여주면 대안 예약이 붙어요.",
+    shortRegion: "연말 호캉스 / 삿포로·비에이·동남아",
+    shortProduct: "료칸·풀빌라 / 버스투어·리프트권",
+    shortGold: "1~2월 방학·설 연휴 + 3월 벚꽃"
+  }
+];
+
+const _todayStr = kstTodayStr();
+const _todayM = parseInt(_todayStr.slice(5, 7), 10);
+const _todayD = parseInt(_todayStr.slice(8, 10), 10);
+const HOT_MONTH = _todayD >= 20 ? (_todayM === 12 ? 1 : _todayM + 1) : _todayM;
+let seasonMode = "all";
+
+function renderSeason() {
+  const filterEl = document.getElementById("seasonFilter");
+  const bodyEl = document.getElementById("seasonBody");
+
+  filterEl.innerHTML = `
+    <button class="sf-btn ${seasonMode === "all" ? "active" : ""}" data-sm="all">전체 12개월</button>
+    <button class="sf-btn hot ${seasonMode === String(HOT_MONTH) ? "active" : ""}" data-sm="${HOT_MONTH}">🔥 ${HOT_MONTH}월 · 지금 시즌</button>
+    <span class="sf-break"></span>
+    ${SEASON_DATA.map(d => `<button class="sf-btn ${seasonMode === String(d.m) ? "active" : ""}" data-sm="${d.m}">${d.m}월</button>`).join("")}`;
+
+  if (seasonMode === "all") {
+    bodyEl.innerHTML = SEASON_DATA.map(d => `
+      <div class="srow ${d.m === HOT_MONTH ? "now" : ""}" data-sm="${d.m}">
+        <div class="srow-month"><b>${d.m}월</b><span>${d.theme}</span></div>
+        <div class="srow-cell"><i>인기</i>${d.shortRegion}</div>
+        <div class="srow-cell"><i>상품</i>${d.shortProduct}</div>
+        <div class="srow-cell"><i>골든타임</i>${d.shortGold}</div>
+      </div>`).join("") +
+      `<div class="srow-hint">${HOT_MONTH}월은 지금 시즌으로 표시했어요 · 아무 달이나 누르면 인기 지역·상품·골든타임 팁을 자세히 볼 수 있어요</div>`;
+  } else {
+    const d = SEASON_DATA.find(x => x.m === Number(seasonMode));
+    bodyEl.innerHTML = `
+      <div class="scard">
+        <div class="scard-head">
+          <div class="scard-num">${d.m}<span>월</span></div>
+          <div class="scard-theme">${d.theme}</div>
+          ${d.m === HOT_MONTH ? `<span class="scard-badge">🔥 지금 시즌</span>` : ""}
+        </div>
+        <div class="scard-body">
+          <div class="scard-grid">
+            <div class="sblock">
+              <div class="sblock-title">📍 인기 지역</div>
+              <div class="sline"><b>국내</b>${d.dom}</div>
+              <div class="sline"><b>해외</b>${d.ovs}</div>
+            </div>
+            <div class="sblock">
+              <div class="sblock-title">🛒 잘 팔리는 상품</div>
+              <div class="sline"><b class="w76">숙소</b>${d.stay}</div>
+              <div class="sline"><b class="w76">투어·티켓·패스</b>${d.tour}</div>
+              <div class="sline"><b class="w76">패키지</b>${d.pkg}</div>
+            </div>
+            <div class="sblock gold full">
+              <div class="sblock-title">⏰ 포스팅 골든타임 &amp; 팁</div>
+              <div class="sline">${d.gold}</div>
+              <div class="sline">💡 ${d.tip}</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  filterEl.querySelectorAll(".sf-btn").forEach(b => {
+    b.onclick = () => { seasonMode = b.dataset.sm; renderSeason(); };
+  });
+  bodyEl.querySelectorAll("[data-sm]").forEach(node => {
+    node.onclick = () => { seasonMode = node.dataset.sm; renderSeason(); };
+  });
+}
+
+document.getElementById("hotSeasonBtn").onclick = () => { seasonMode = String(HOT_MONTH); renderSeason(); };
+
+renderRevenue();
+renderSeason();
 </script>
 </body>
 </html>
