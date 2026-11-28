@@ -351,6 +351,8 @@
   .sline:last-child { margin-bottom: 0; }
   .sline b { display: inline-block; min-width: 30px; font-size: 11px; font-weight: 700; color: #9A5533; margin-right: 6px; }
   .sline b.w76 { min-width: 74px; }
+  .sline.hang-s { padding-left: 36px; text-indent: -36px; }
+  .sline.hang-l { padding-left: 80px; text-indent: -80px; }
 
   @media (max-width: 560px) {
     .tabs { flex-wrap: wrap; }
@@ -1211,14 +1213,14 @@ function renderSeason() {
           <div class="scard-grid">
             <div class="sblock">
               <div class="sblock-title">📍 인기 지역</div>
-              <div class="sline"><b>국내</b>${d.dom}</div>
-              <div class="sline"><b>해외</b>${d.ovs}</div>
+              <div class="sline hang-s"><b>국내</b>${d.dom}</div>
+              <div class="sline hang-s"><b>해외</b>${d.ovs}</div>
             </div>
             <div class="sblock">
               <div class="sblock-title">🛒 잘 팔리는 상품</div>
-              <div class="sline"><b class="w76">숙소</b>${d.stay}</div>
-              <div class="sline"><b class="w76">투어·티켓·패스</b>${d.tour}</div>
-              <div class="sline"><b class="w76">패키지</b>${d.pkg}</div>
+              <div class="sline hang-l"><b class="w76">숙소</b>${d.stay}</div>
+              <div class="sline hang-l"><b class="w76">투어·티켓·패스</b>${d.tour}</div>
+              <div class="sline hang-l"><b class="w76">패키지</b>${d.pkg}</div>
             </div>
             <div class="sblock gold full">
               <div class="sblock-title">⏰ 포스팅 골든타임 &amp; 팁</div>
