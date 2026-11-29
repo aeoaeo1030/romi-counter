@@ -1382,6 +1382,7 @@ function renderAeolog() {
             <div class="aeo-row-text">${aeEsc(t)}</div>
             <button type="button" class="aeo-copy" data-copy="title" data-idx="${i}">📋 복사</button>
           </div>`).join("")}
+        <div class="aeo-status" data-status="title"></div>
       </div>
 
       <div class="aeo-sec">
@@ -1490,11 +1491,13 @@ document.getElementById("aeologContainer").addEventListener("click", async (ev) 
   const prev = btn.textContent;
   btn.textContent = "✓ 복사됨";
   btn.classList.add("done");
-  setTimeout(() => { btn.textContent = prev; btn.classList.remove("done"); }, 1800);
+  setTimeout(() => { btn.textContent = prev; btn.classList.remove("done"); }, 2200);
 
   const status = card.querySelector(`[data-status="${kind}"]`);
   if (status) {
-    const msg = kind === "title" ? "제목 복사했어요!" : (AE_COPY_STATUS[kind] || "복사했어요!");
+    const msg = kind === "title"
+      ? `${Number(btn.dataset.idx) + 1}번 제목 복사했어요!`
+      : (AE_COPY_STATUS[kind] || "복사했어요!");
     status.textContent = msg;
     setTimeout(() => { if (status.textContent === msg) status.textContent = ""; }, 4500);
   }
