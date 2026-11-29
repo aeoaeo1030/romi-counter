@@ -354,6 +354,107 @@
   .sline b { display: inline-block; min-width: 30px; font-size: 11px; font-weight: 700; color: #9A5533; margin-right: 6px; }
   .sline b.w76 { min-width: 74px; }
 
+  /* Aeolog Tab */
+  .logo .aeo { color: var(--green); }
+  .aeo-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(61,53,46,0.03); margin-bottom: 16px;
+  }
+  .aeo-card:last-child { margin-bottom: 0; }
+  .aeo-head {
+    padding: 17px 20px 15px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(135deg, var(--green-soft) 0%, #F9FCFA 55%, var(--peach-soft) 100%);
+  }
+  .aeo-head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .aeo-title { font-size: 18px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.35; color: var(--ink); }
+  .aeo-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .aeo-chip {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255,255,255,0.85); border: 1px solid var(--line); color: var(--muted);
+  }
+  .aeo-chip.green { background: var(--green-soft); border-color: #CBE7D7; color: #3D805E; }
+  .aeo-chip.peach { background: var(--peach-soft); border-color: #F0D3C3; color: #C26B46; }
+  .aeo-sec { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .aeo-sec:last-child { border-bottom: none; padding-bottom: 20px; }
+  .aeo-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .aeo-sec-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .aeo-sec-hint { font-size: 11.5px; color: var(--muted); }
+  .aeo-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: #FAF8F5; margin-bottom: 8px;
+  }
+  .aeo-row:last-child { margin-bottom: 0; }
+  .aeo-num {
+    width: 20px; height: 20px; border-radius: 7px; background: var(--green); color: #fff;
+    font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .aeo-row-text { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+  .aeo-copy {
+    flex-shrink: 0; border: 1px solid #DFD7CC; background: #fff; color: var(--ink); border-radius: 9px;
+    padding: 5px 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .aeo-copy:hover { border-color: var(--green); color: #3D805E; }
+  .aeo-copy.done { background: var(--green-soft); border-color: #CBE7D7; color: #347353; }
+  .aeo-kw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .aeo-kw-head, .aeo-kw-row { display: grid; grid-template-columns: 156px 1fr; gap: 10px; padding: 9px 12px; }
+  .aeo-kw-head { background: var(--oat); font-size: 11px; font-weight: 700; color: #6B5B4D; }
+  .aeo-kw-row { border-top: 1px solid var(--line); background: #fff; font-size: 12.5px; line-height: 1.6; }
+  .aeo-kw-row:nth-child(odd) { background: #FAF8F5; }
+  .aeo-kw-left { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+  .aeo-kw-left b { font-size: 13px; color: var(--ink); word-break: keep-all; }
+  .aeo-kw-ac { color: #5C5349; word-break: keep-all; }
+  .aeo-kw-intent { color: var(--muted); font-size: 11.5px; margin-top: 3px; word-break: keep-all; }
+  .aeo-role {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: var(--oat); color: #6B5B4D; white-space: nowrap; margin-top: 1px;
+  }
+  .aeo-role.main { background: var(--green-soft); color: #347353; }
+  .aeo-note {
+    margin-top: 10px; font-size: 11.5px; line-height: 1.65; color: #7A6350;
+    background: var(--amber-soft); border: 1px solid #F1E2C4; border-radius: 10px; padding: 9px 11px; word-break: keep-all;
+  }
+  .aeo-body {
+    margin: 0; padding: 14px 15px; background: #FAF8F5; border: 1px solid var(--line); border-radius: 12px;
+    font-family: inherit; font-size: 12.5px; line-height: 1.78; color: #443C33;
+    white-space: pre-wrap; word-break: keep-all; max-height: 470px; overflow-y: auto;
+  }
+  .aeo-photo-mark { background: var(--green-soft); color: #2F7350; border-radius: 5px; padding: 0 4px; font-weight: 700; }
+  .aeo-table-mark { background: var(--peach-soft); color: #B9603C; border-radius: 5px; padding: 0 4px; font-weight: 700; }
+  .aeo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 11px; }
+  .aeo-status { font-size: 12px; font-weight: 600; color: #347353; }
+  .aeo-dl {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--ink); color: #fff; border-radius: 12px; padding: 11px 16px; font-size: 13.5px; font-weight: 700;
+  }
+  .aeo-dl:active { transform: scale(0.98); }
+  .aeo-dl small { font-size: 11.5px; font-weight: 500; opacity: 0.75; }
+  .aeo-ai {
+    display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 12px; line-height: 1.6;
+    color: #8A5A2B; background: var(--amber-soft); border: 1px solid #F1E2C4; border-radius: 10px; padding: 9px 11px; word-break: keep-all;
+  }
+  .aeo-ai b { color: #6E4415; }
+  .aeo-details { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #FAF8F5; overflow: hidden; }
+  .aeo-details summary { cursor: pointer; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .aeo-photo-list { padding: 2px 12px 12px; display: grid; gap: 6px; }
+  .aeo-photo-row { display: grid; grid-template-columns: 20px 92px 1fr; gap: 8px; font-size: 11.5px; line-height: 1.5; color: #4A423A; align-items: start; }
+  .aeo-photo-row .no { font-weight: 700; color: var(--ink); }
+  .aeo-photo-row .fn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #6B5B4D; word-break: break-all; }
+  .aeo-photo-row .ds { word-break: keep-all; }
+  .aeo-list { padding: 2px 12px 12px 26px; display: grid; gap: 5px; font-size: 11.5px; line-height: 1.6; color: #4A423A; }
+  .aeo-list li { word-break: keep-all; }
+  .aeo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .aeo-tag { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--green-soft); color: #347353; }
+  @media (max-width: 640px) {
+    .aeo-head { padding: 15px 14px 13px; }
+    .aeo-title { font-size: 16.5px; }
+    .aeo-sec { padding: 14px 13px; }
+    .aeo-kw-head { display: none; }
+    .aeo-kw-row { grid-template-columns: 1fr; gap: 4px; }
+    .aeo-body { max-height: 380px; font-size: 12px; }
+    .aeo-photo-row { grid-template-columns: 18px 1fr; }
+    .aeo-photo-row .ds { grid-column: 2 / -1; }
+  }
+
   @media (max-width: 560px) {
     .wrap { padding: 14px 10px 44px; }
     .panel { padding: 14px 12px; }
@@ -373,6 +474,7 @@
     <button class="tab-btn" data-tab="checker">🔍 글 점검기</button>
     <button class="tab-btn" data-tab="picks">🔥 오늘의 추천</button>
     <button class="tab-btn" data-tab="season">📅 월별 인기 상품</button>
+    <button class="tab-btn" data-tab="aeolog">🌱 애오로그</button>
   </div>
 
   <!-- TAB 1: COUNTER -->
@@ -530,6 +632,20 @@
       <div class="season-filter" id="seasonFilter"></div>
       <div id="seasonBody"></div>
     </div>
+  </div>
+
+  <!-- TAB 5: AEOLOG -->
+  <div class="view-section" id="tab-aeolog">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"><span class="romi">AEO</span> <span class="aeo">LOG</span></div>
+        <div class="subtitle" id="aeologUpdated">애오로그 발행 원고 · 제목·본문·태그 복사 + 사진 ZIP</div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="reloadAeologBtn">🔄 새로고침</button>
+      </div>
+    </div>
+    <div id="aeologContainer"><div class="empty-msg">원고 불러오는 중...</div></div>
   </div>
 </div>
 
@@ -1188,6 +1304,204 @@ function renderSeason() {
 document.getElementById("hotSeasonBtn").onclick = () => { seasonMode = String(HOT_MONTH); renderSeason(); };
 
 renderSeason();
+
+// ===== Aeolog Tab: 애오로그 발행 원고 =====
+let aeologData = null;
+
+function aeEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function aeBodyHtml(body) {
+  // 본문은 그대로 두고, 사진·표 자리 표시만 색으로 구분
+  return aeEsc(body)
+    .replace(/\[(사진\s*\d+)\]/g, '<span class="aeo-photo-mark">[$1]</span>')
+    .replace(/\[(표 끝|표)\]/g, '<span class="aeo-table-mark">[$1]</span>');
+}
+
+function aeWriteClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => { fallbackCopy(text); });
+  }
+  fallbackCopy(text);
+  return Promise.resolve();
+}
+
+async function loadAeolog() {
+  const box = document.getElementById("aeologContainer");
+  if (box && !aeologData) box.innerHTML = '<div class="empty-msg">원고 불러오는 중...</div>';
+  try {
+    const res = await fetch("./aeolog.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("fetch failed");
+    aeologData = await res.json();
+    const n = (aeologData.posts || []).length;
+    document.getElementById("aeologUpdated").textContent =
+      `${aeologData.updatedAt || ""} 기준 · 원고 ${n}편 · 제목·본문·태그는 복사, 사진은 ZIP으로`;
+    renderAeolog();
+  } catch (e) {
+    document.getElementById("aeologContainer").innerHTML =
+      '<div class="empty-msg">원고 목록을 불러오지 못했어요.<br/>새로고침을 눌러주세요!</div>';
+  }
+}
+
+function renderAeolog() {
+  const box = document.getElementById("aeologContainer");
+  if (!aeologData || !Array.isArray(aeologData.posts) || aeologData.posts.length === 0) {
+    box.innerHTML = '<div class="empty-msg">아직 등록된 원고가 없어요.</div>';
+    return;
+  }
+  box.innerHTML = aeologData.posts.map((p, pi) => {
+    const tags = p.tags || [];
+    const photos = p.photos || [];
+    const checks = p.checklist || [];
+    return `
+    <div class="aeo-card" data-post="${pi}">
+      <div class="aeo-head">
+        <div class="aeo-head-top">
+          <div class="aeo-title">${aeEsc(p.title)}</div>
+          <span class="aeo-chip peach">${aeEsc(p.date)} 원고</span>
+        </div>
+        <div class="aeo-meta">
+          <span class="aeo-chip green">${aeEsc(p.category || "애오로그")}</span>
+          <span class="aeo-chip">${aeEsc(p.visibility || "전체공개")}</span>
+          <span class="aeo-chip">사진 ${p.photoCount || photos.length}장</span>
+          <span class="aeo-chip">태그 ${tags.length}개</span>
+        </div>
+      </div>
+
+      <div class="aeo-sec">
+        <div class="aeo-sec-head">
+          <div class="aeo-sec-title">✏️ 제목 3선</div>
+          <span class="aeo-sec-hint">마음에 드는 제목을 눌러서 복사</span>
+        </div>
+        ${(p.titles || []).map((t, i) => `
+          <div class="aeo-row">
+            <div class="aeo-num">${i + 1}</div>
+            <div class="aeo-row-text">${aeEsc(t)}</div>
+            <button type="button" class="aeo-copy" data-copy="title" data-idx="${i}">📋 복사</button>
+          </div>`).join("")}
+      </div>
+
+      <div class="aeo-sec">
+        <div class="aeo-sec-head">
+          <div class="aeo-sec-title">🔎 키워드 비교표</div>
+          <span class="aeo-sec-hint">네이버 자동완성 실측 · 검색 의도 기준</span>
+        </div>
+        <div class="aeo-kw">
+          <div class="aeo-kw-head"><span>검색어</span><span>자동완성 노출 / 검색 의도</span></div>
+          ${(p.keywords || []).map(k => `
+            <div class="aeo-kw-row">
+              <div class="aeo-kw-left">
+                <span class="aeo-role ${k.role === "메인" ? "main" : ""}">${aeEsc(k.role)}</span>
+                <b>${aeEsc(k.keyword)}</b>
+              </div>
+              <div>
+                <div class="aeo-kw-ac">${aeEsc(k.autocomplete)}</div>
+                <div class="aeo-kw-intent">${aeEsc(k.intent)}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+        ${p.keywordNote ? `<div class="aeo-note">※ ${aeEsc(p.keywordNote)}</div>` : ""}
+      </div>
+
+      <div class="aeo-sec">
+        <div class="aeo-sec-head">
+          <div class="aeo-sec-title">📝 본문 원고</div>
+          <span class="aeo-sec-hint">공백 제외 ${p.bodyChars ? p.bodyChars.toLocaleString() : "-"}자 · 모바일 줄바꿈 그대로</span>
+        </div>
+        <pre class="aeo-body" data-body></pre>
+        <div class="aeo-actions">
+          <button type="button" class="btn btn-primary" data-copy="body">📋 타이퍼용 원고 복사</button>
+          <div class="aeo-status" data-status="body"></div>
+        </div>
+        ${checks.length ? `
+        <details class="aeo-details">
+          <summary>발행 전 체크 ${checks.length}가지</summary>
+          <ul class="aeo-list">${checks.map(c => `<li>${aeEsc(c)}</li>`).join("")}</ul>
+        </details>` : ""}
+      </div>
+
+      <div class="aeo-sec">
+        <div class="aeo-sec-head">
+          <div class="aeo-sec-title">📸 사진 ${p.photoCount || photos.length}장</div>
+          <span class="aeo-sec-hint">ZIP 안에 [사진 1]~[사진 ${p.photoCount || photos.length}] 순서로 들어 있어요</span>
+        </div>
+        <a class="aeo-dl" href="${aeEsc(p.photoZipUrl)}" download="aeolog-${aeEsc(p.id || "post")}-photos.zip">
+          📸 사진 ${p.photoCount || photos.length}장 ZIP 받기 <small>${aeEsc(p.photoZipSize || "")}</small>
+        </a>
+        ${p.aiPhotoNote ? `<div class="aeo-ai"><span>⚠️</span><span><b>AI 사진 표시:</b> ${aeEsc(p.aiPhotoNote)}</span></div>` : ""}
+        ${photos.length ? `
+        <details class="aeo-details">
+          <summary>사진 순서 · 파일명 보기</summary>
+          <div class="aeo-photo-list">${photos.map(ph => `
+            <div class="aeo-photo-row">
+              <span class="no">${ph.no}</span>
+              <span class="fn">${aeEsc(ph.file)}</span>
+              <span class="ds">${aeEsc(ph.desc)} <span class="aeo-chip ${ph.type === "AI" ? "peach" : ""}" style="font-size:10px;padding:1px 6px;">${aeEsc(ph.type)}</span></span>
+            </div>`).join("")}
+          </div>
+        </details>` : ""}
+      </div>
+
+      <div class="aeo-sec">
+        <div class="aeo-sec-head">
+          <div class="aeo-sec-title">🏷️ 해시태그 ${tags.length}개</div>
+          <span class="aeo-sec-hint">${aeEsc(p.tagNote || "발행 팝업 태그란에 붙여넣기")}</span>
+        </div>
+        <div class="aeo-tags">${tags.map(t => `<span class="aeo-tag">${aeEsc(t)}</span>`).join("")}</div>
+        <div class="aeo-actions">
+          <button type="button" class="btn btn-primary" data-copy="tags">🏷️ 태그 복사</button>
+          <div class="aeo-status" data-status="tags"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  // 본문은 사진·표 자리 표시만 색으로 구분해서 넣는다
+  box.querySelectorAll(".aeo-card[data-post]").forEach(card => {
+    const p = aeologData.posts[Number(card.dataset.post)];
+    const pre = card.querySelector("[data-body]");
+    if (pre && p) pre.innerHTML = aeBodyHtml(p.body || "");
+  });
+}
+
+const AE_COPY_STATUS = {
+  body: "타이퍼에 붙여넣고, [사진 N] 자리에 ZIP 사진을 넣으면 돼요",
+  tags: "발행 팝업 태그란에 붙여넣으면 돼요"
+};
+
+document.getElementById("aeologContainer").addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("[data-copy]");
+  if (!btn || !aeologData) return;
+  const card = btn.closest("[data-post]");
+  const p = aeologData.posts[Number(card.dataset.post)];
+  if (!p) return;
+  const kind = btn.dataset.copy;
+  let text = "";
+  if (kind === "title") text = (p.titles || [])[Number(btn.dataset.idx)] || "";
+  else if (kind === "body") text = p.body || "";
+  else if (kind === "tags") text = (p.tags || []).join(" ");
+  if (!text) return;
+
+  await aeWriteClipboard(text);
+
+  const prev = btn.textContent;
+  btn.textContent = "✓ 복사됨";
+  btn.classList.add("done");
+  setTimeout(() => { btn.textContent = prev; btn.classList.remove("done"); }, 1800);
+
+  const status = card.querySelector(`[data-status="${kind}"]`);
+  if (status) {
+    const msg = kind === "title" ? "제목 복사했어요!" : (AE_COPY_STATUS[kind] || "복사했어요!");
+    status.textContent = msg;
+    setTimeout(() => { if (status.textContent === msg) status.textContent = ""; }, 4500);
+  }
+});
+
+document.getElementById("reloadAeologBtn").onclick = loadAeolog;
+loadAeolog();
 </script>
 </body>
 </html>
