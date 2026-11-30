@@ -2186,7 +2186,7 @@ loadAeolog();
         const part = payload.slice(i * CHUNK, (i + 1) * CHUNK);
         const res = await fetch(`${RELAY}/${topic}`, {
           method: "POST",
-          body: `RS2|${item.id}|${i}|${n}|${part}`,
+          body: `RS3|${item.id}|${Math.round(Number(item.upd) || Date.now())}|${i}|${n}|${part}`,
         });
         if (!res.ok) throw new Error("relay " + res.status);
       }
@@ -2209,26 +2209,32 @@ loadAeolog();
       let m;
       try { m = JSON.parse(s); } catch (e) { return; }
       if (!m || m.event !== "message" || typeof m.message !== "string") return;
-      if (m.message.indexOf("RS2|") !== 0) return;
+      if (m.message.indexOf("RS3|") !== 0) return;
       const p = m.message.split("|");
-      if (p.length < 5) return;
+      if (p.length < 6) return;
       const id = p[1];
-      const idx = Number(p[2]);
-      const total = Number(p[3]);
-      const part = p.slice(4).join("|");
+      const ver = Number(p[2]);
+      const idx = Number(p[3]);
+      const total = Number(p[4]);
+      const part = p.slice(5).join("|");
+      if (!(ver > 0)) return;
       if (!id || !(idx >= 0) || !(total > 0)) return;
-      let g = groups.get(id);
-      if (!g) { g = { total: total, parts: new Array(total) }; groups.set(id, g); }
-      if (total > g.total) { const np = new Array(total); g.parts.forEach((v, i) => { np[i] = v; }); g.parts = np; g.total = total; }
+      const key = id + "@" + ver;
+      let g = groups.get(key);
+      if (!g) { g = { id: id, ver: ver, total: total, parts: new Array(total) }; groups.set(key, g); }
       g.parts[idx] = part;
     });
+    const best = new Map();
+    groups.forEach((g) => {
+      if (g.parts.filter((x) => x != null).length !== g.total) return;   // 일부만 도착했으면 버린다
+      const cur = best.get(g.id);
+      if (!cur || g.ver > cur.ver) best.set(g.id, g);
+    });
     const out = [];
-    groups.forEach((g, id) => {
-      const got = g.parts.filter((x) => x != null).length;
-      if (got !== g.total) return;              // 일부만 도착했으면 버린다
+    best.forEach((g) => {
       try {
         const obj = JSON.parse(b64dec(g.parts.join("")));
-        if (obj && obj.id === id) out.push(obj);
+        if (obj && obj.id === g.id) out.push(obj);
       } catch (e) {}
     });
     return out;
