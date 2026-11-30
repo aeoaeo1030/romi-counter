@@ -779,6 +779,7 @@
       </div>
       <div class="controls">
         <div class="share-sync"><span class="dot" id="shareDot"></span><span id="shareSyncText">연결 준비 중</span></div>
+        <button class="btn btn-soft" id="shareCodeBtn">🔑 코드</button>
         <button class="btn btn-soft" id="shareSyncBtn">🔄 새로고침</button>
       </div>
     </div>
@@ -2085,6 +2086,7 @@ loadAeolog();
   let items = [];          // 삭제 표시(deleted)도 함께 보관한다
   let readIds = {};
   let busy = false;
+  let repairDone = false;
   let lastSyncAt = 0;
   let pollTimer = null;
   let draftKind = "review";
@@ -2270,7 +2272,7 @@ loadAeolog();
   function itemHTML(it, opts) {
     const o = opts || {};
     const tags = [];
-    if (o.isReply) tags.push('<span class="share-tag reply">답장</span>');
+    if (o.isReply) tags.push(`<span class="share-tag ${it.kind === "reply" ? "reply" : "memo"}">${it.kind === "reply" ? "답장" : it.kind === "review" ? "1차 점검" : "추추 메모"}</span>`);
     else if (it.kind === "review") tags.push('<span class="share-tag review">1차 점검</span>');
     else tags.push('<span class="share-tag memo">메모</span>');
     if (o.isReply && o.unread) tags.push('<span class="share-tag new">NEW</span>');
@@ -2356,8 +2358,11 @@ loadAeolog();
       if (changed) render();
       // 중계 서버에 없는 내 기록은 다시 올려 둔다 (캐시가 비어도 사라지지 않게)
       const have = new Set((remote || []).map((r) => r.id));
-      const missing = items.filter((it) => !have.has(it.id) && Number(it.upd) > 0).slice(-6);
-      for (const it of missing) { await publish(it); }
+      const missing = items.filter((it) => !have.has(it.id) && Number(it.upd) > 0).slice(-3);
+      if (missing.length && (!repairDone || (manual && (remote || []).length))) {
+        for (const it of missing) { await publish(it); }
+        repairDone = true;
+      }
       lastSyncAt = Date.now();
       setSync("ok", `동기화 완료 · ${fmtTime(lastSyncAt)}`);
       render();
@@ -2431,6 +2436,23 @@ loadAeolog();
   function bind() {
     const syncBtn = $("#shareSyncBtn");
     if (syncBtn) syncBtn.onclick = () => sync(true);
+
+    const codeBtn = $("#shareCodeBtn");
+    if (codeBtn) codeBtn.onclick = async () => {
+      const setup = $("#shareSetup");
+      const main = $("#shareMain");
+      if (setup && setup.hidden) {
+        const input = $("#shareCodeInput");
+        if (input) input.value = code || "";
+        if (setup) setup.hidden = false;
+        if (main) main.hidden = true;
+        const m = $("#shareSetupMsg");
+        if (m) m.textContent = code ? "이 코드를 폰에서도 한 번만 입력하면 연결돼요. (다른 코드로 바꾸려면 새 코드를 넣고 [연결])" : "";
+        return;
+      }
+      if (setup) setup.hidden = true;
+      if (main) main.hidden = !topic;
+    };
 
     $$("#shareSetup .kind-btn").forEach(() => {});
 
