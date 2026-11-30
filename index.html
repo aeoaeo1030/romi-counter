@@ -509,8 +509,83 @@
     .day-num { font-size: 11px; }
     .stamp { min-width: 18px; padding: 1px 4px; font-size: 10px; }
     .tabs { flex-wrap: wrap; }
-    .tab-btn { flex: 1 1 calc(50% - 4px); font-size: 13px; padding: 10px 8px; }
+    .tab-btn { flex: 1 1 calc(33.33% - 6px); font-size: 12.5px; padding: 10px 6px; }
   }
+  /* ===== 💬 공유함 (Shared Inbox) ===== */
+  #tab-share [hidden] { display: none !important; }
+  .share-sync {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.8); border: 1px solid #DFD7CC; border-radius: 12px;
+    padding: 7px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 99px; background: #C9BFB3; flex-shrink: 0; }
+  .dot.ok { background: var(--green); }
+  .dot.err { background: var(--red); }
+  .dot.wait { background: var(--amber); animation: sharePulse 1s ease-in-out infinite; }
+  @keyframes sharePulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 780px) { .share-grid { grid-template-columns: 1fr; } }
+
+  .share-kinds { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+  .kind-btn {
+    padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit;
+  }
+  .kind-btn.active { background: var(--peach-soft); border-color: #EFCDBB; color: #B9603C; }
+
+  .share-input {
+    width: 100%; min-height: 132px; padding: 12px 14px; border-radius: 14px; border: 1px solid #DFD7CC;
+    font-family: inherit; font-size: 13px; line-height: 1.65; background: #fff; color: var(--ink);
+    resize: vertical; outline: none;
+  }
+  .share-input:focus { border-color: var(--ink); }
+  #shareClipInput { min-height: 108px; background: #FAF8F5; }
+
+  .share-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .share-hint { font-size: 11.5px; color: var(--muted); line-height: 1.65; }
+  .share-flash { font-size: 11.5px; font-weight: 600; color: #2F6B4C; }
+  .share-flash.err { color: var(--red); }
+
+  .share-setup-row { display: flex; gap: 8px; margin-top: 12px; }
+  .share-setup-row .input-title { margin-bottom: 0; }
+
+  .share-list { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; max-height: 560px; overflow-y: auto; }
+  .share-list:empty::after {
+    content: "아직 비어 있어요"; display: block; text-align: center; font-size: 12px;
+    color: var(--muted); padding: 18px 0;
+  }
+  .share-item { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; background: #FAF8F5; }
+  .share-item.reply { background: var(--blue-soft); border-color: #D6E7F0; }
+  .share-item.reply.unread { border-color: var(--blue); box-shadow: 0 2px 10px rgba(155,194,212,0.25); }
+  .share-item-head {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 7px;
+  }
+  .share-tag { padding: 1px 8px; border-radius: 99px; font-weight: 700; font-size: 10.5px; }
+  .share-tag.memo { background: var(--oat); color: #5C5349; }
+  .share-tag.review { background: var(--peach-soft); color: #B9603C; }
+  .share-tag.reply { background: var(--green-soft); color: #2F6B4C; }
+  .share-tag.new { background: var(--blue); color: #fff; }
+  .share-text {
+    font-size: 13px; line-height: 1.68; color: #443C33; white-space: pre-wrap;
+    word-break: keep-all; overflow-wrap: anywhere; max-height: 210px; overflow-y: auto;
+  }
+  .share-text.clip { max-height: 96px; overflow: hidden; position: relative; }
+  .share-text.clip::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px;
+    background: linear-gradient(180deg, rgba(250,248,245,0), #FAF8F5);
+  }
+  .share-item.reply .share-text.clip::after { background: linear-gradient(180deg, rgba(238,246,250,0), #EEF6FA); }
+  .share-item-actions { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .sm-btn {
+    padding: 5px 11px; border-radius: 8px; border: 1px solid #DFD7CC; background: #fff;
+    font-size: 11.5px; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit;
+  }
+  .sm-btn:hover { border-color: var(--ink); }
+  .sm-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .sm-btn.danger { color: var(--red); border-color: #F3C4C2; }
+  .share-gap { height: 2px; }
 </style>
 </head>
 <body>
@@ -521,6 +596,7 @@
     <button class="tab-btn" data-tab="picks">🔥 오늘의 추천</button>
     <button class="tab-btn" data-tab="season">📅 월별 인기 상품</button>
     <button class="tab-btn" data-tab="aeolog">🌱 애오로그</button>
+    <button class="tab-btn" data-tab="share">💬 공유함</button>
   </div>
 
   <!-- TAB 1: COUNTER -->
@@ -692,6 +768,74 @@
       </div>
     </div>
     <div id="aeologContainer"><div class="empty-msg">원고 불러오는 중...</div></div>
+  </div>
+
+  <!-- TAB 6: SHARE -->
+  <div class="view-section" id="tab-share">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"><span class="romi">SHARE</span> <span class="trip">BOX</span></div>
+        <div class="subtitle">맥북 ↔ 폰 바로 주고받기 · 1차 점검 요청 · 복사 한 번</div>
+      </div>
+      <div class="controls">
+        <div class="share-sync"><span class="dot" id="shareDot"></span><span id="shareSyncText">연결 준비 중</span></div>
+        <button class="btn btn-soft" id="shareSyncBtn">🔄 새로고침</button>
+      </div>
+    </div>
+
+    <div class="panel" id="shareSetup" hidden>
+      <div class="panel-title" style="margin-bottom:8px;">🔑 공유함 연결</div>
+      <div class="share-hint">추추가 보낸 링크로 한 번만 열면 자동으로 연결돼요.<br>코드만 따로 받았다면 아래에 붙여넣고 [연결]을 눌러 주세요.</div>
+      <div class="share-setup-row">
+        <input class="input-title" id="shareCodeInput" type="text" placeholder="예: ROMI-7K3Q-9F2M" autocomplete="off" autocapitalize="characters" />
+        <button class="btn btn-primary" id="shareConnectBtn">연결</button>
+      </div>
+      <div class="share-hint" id="shareSetupMsg" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="shareMain" hidden>
+      <div class="share-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">📥 예은 → 추추</div>
+            <span class="panel-hint" id="shareOutCount"></span>
+          </div>
+          <div class="share-kinds">
+            <button type="button" class="kind-btn active" data-kind="review">✍️ 1차 점검 요청</button>
+            <button type="button" class="kind-btn" data-kind="memo">📝 그냥 보내기</button>
+          </div>
+          <textarea class="share-input" id="shareDraftInput" placeholder="원고나 링크를 붙여넣고 [보내기]를 눌러 주세요.&#10;점검 요청이면 추추가 [기존 ⬇️ 수정] 형식으로 답장을 올려 줘요."></textarea>
+          <div class="share-actions">
+            <button class="btn btn-primary" id="shareSendBtn">📤 보내기</button>
+            <button class="btn btn-soft" id="sharePasteBtn">📋 붙여넣기</button>
+            <span class="share-hint" id="shareDraftMeta"></span>
+          </div>
+          <div class="share-hint" id="shareSendMsg"></div>
+          <div class="share-list" id="shareSentList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">📤 추추 → 예은</div>
+            <span class="panel-hint">답장 오면 여기 떠요</span>
+          </div>
+          <div class="share-list" id="shareRecvList" style="margin-top:0;"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px;">
+        <div class="panel-head">
+          <div class="panel-title">📋 임시 메모</div>
+          <span class="panel-hint" id="shareClipMeta">적으면 2초 뒤 자동 저장</span>
+        </div>
+        <textarea class="share-input" id="shareClipInput" placeholder="맥북에서 적으면 폰에서 그대로 보여요. (링크·제목·사진 주소 등)"></textarea>
+        <div class="share-actions">
+          <button class="btn btn-soft" id="shareClipCopy">📋 복사</button>
+          <button class="btn btn-soft" id="shareClipClear">🧹 지우기</button>
+          <span class="share-hint">폰에서 열어 [복사]만 누르면 네이버 에디터에 바로 붙여넣을 수 있어요.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1918,6 +2062,512 @@ document.getElementById("aeologContainer").addEventListener("click", async (ev) 
 
 document.getElementById("reloadAeologBtn").onclick = loadAeolog;
 loadAeolog();
+
+/* ===================== 💬 공유함 (Shared Inbox) =====================
+   기기끼리 바로 주고받는 칸.
+   - 내용은 이 기기 브라우저(localStorage)에 먼저 저장된다.
+   - 다른 기기와는 무료 중계 서버(ntfy)로 주고받는다.
+   - 중계 주소는 '연결 코드'에서만 만들어지고 코드는 공개된 페이지에 들어가지 않는다.
+   ==================================================================== */
+(function () {
+  "use strict";
+
+  const RELAY = "https://ntfy.sh";
+  const LS_ITEMS = "romi_share_items_v1";
+  const LS_CODE = "romi_share_code_v1";
+  const LS_READ = "romi_share_read_v1";
+  const CHUNK = 2800;
+  const MAX_LEN = 30000;
+  const CLIP_ID = "clip-main";
+
+  let code = null;
+  let topic = null;
+  let items = [];          // 삭제 표시(deleted)도 함께 보관한다
+  let readIds = {};
+  let busy = false;
+  let lastSyncAt = 0;
+  let pollTimer = null;
+  let draftKind = "review";
+  let clipTimer = null;
+  let flashTimer = null;
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  /* ---------- 작은 도구들 ---------- */
+  async function sha256Hex(s) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function b64enc(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    const step = 0x8000;
+    for (let i = 0; i < bytes.length; i += step) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function uid() {
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtTime(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    const now = new Date();
+    const h = d.getHours();
+    const ampm = h < 12 ? "오전" : "오후";
+    const hh = h % 12 === 0 ? 12 : h % 12;
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    const sameDay = d.toDateString() === now.toDateString();
+    const yest = new Date(now.getTime() - 86400000).toDateString() === d.toDateString();
+    const datePart = sameDay ? "" : yest ? "어제 " : `${d.getMonth() + 1}/${d.getDate()} `;
+    return `${datePart}${ampm} ${hh}:${mm}`;
+  }
+  function copyText(text) {
+    const done = () => {};
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 저장 ---------- */
+  function save() {
+    try { localStorage.setItem(LS_ITEMS, JSON.stringify({ items: items })); } catch (e) {}
+  }
+  function saveRead() {
+    try { localStorage.setItem(LS_READ, JSON.stringify(readIds)); } catch (e) {}
+  }
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_ITEMS) || "{}");
+      items = Array.isArray(raw.items) ? raw.items.filter((x) => x && x.id) : [];
+    } catch (e) { items = []; }
+    try {
+      const r = JSON.parse(localStorage.getItem(LS_READ) || "{}");
+      readIds = r && typeof r === "object" ? r : {};
+    } catch (e) { readIds = {}; }
+    try { code = (localStorage.getItem(LS_CODE) || "").trim() || null; } catch (e) { code = null; }
+  }
+
+  /* ---------- 중계 서버 ---------- */
+  async function publish(item) {
+    if (!topic) return false;
+    try {
+      const payload = b64enc(JSON.stringify(item));
+      const n = Math.max(1, Math.ceil(payload.length / CHUNK));
+      for (let i = 0; i < n; i++) {
+        const part = payload.slice(i * CHUNK, (i + 1) * CHUNK);
+        const res = await fetch(`${RELAY}/${topic}`, {
+          method: "POST",
+          body: `RS2|${item.id}|${i}|${n}|${part}`,
+        });
+        if (!res.ok) throw new Error("relay " + res.status);
+      }
+      return true;
+    } catch (e) {
+      console.warn("[share] publish failed", e);
+      return false;
+    }
+  }
+
+  async function pull() {
+    if (!topic) return null;
+    const res = await fetch(`${RELAY}/${topic}/json?poll=1&since=all&cache=1`, { cache: "no-store" });
+    if (!res.ok) throw new Error("relay " + res.status);
+    const text = await res.text();
+    const groups = new Map();
+    text.split("\n").forEach((line) => {
+      const s = line.trim();
+      if (!s) return;
+      let m;
+      try { m = JSON.parse(s); } catch (e) { return; }
+      if (!m || m.event !== "message" || typeof m.message !== "string") return;
+      if (m.message.indexOf("RS2|") !== 0) return;
+      const p = m.message.split("|");
+      if (p.length < 5) return;
+      const id = p[1];
+      const idx = Number(p[2]);
+      const total = Number(p[3]);
+      const part = p.slice(4).join("|");
+      if (!id || !(idx >= 0) || !(total > 0)) return;
+      let g = groups.get(id);
+      if (!g) { g = { total: total, parts: new Array(total) }; groups.set(id, g); }
+      if (total > g.total) { const np = new Array(total); g.parts.forEach((v, i) => { np[i] = v; }); g.parts = np; g.total = total; }
+      g.parts[idx] = part;
+    });
+    const out = [];
+    groups.forEach((g, id) => {
+      const got = g.parts.filter((x) => x != null).length;
+      if (got !== g.total) return;              // 일부만 도착했으면 버린다
+      try {
+        const obj = JSON.parse(b64dec(g.parts.join("")));
+        if (obj && obj.id === id) out.push(obj);
+      } catch (e) {}
+    });
+    return out;
+  }
+
+  function mergeRemote(remote) {
+    if (!remote || !remote.length) return false;
+    const map = new Map(items.map((it) => [it.id, it]));
+    let changed = false;
+    remote.forEach((r) => {
+      if (!r || !r.id) return;
+      const cur = map.get(r.id);
+      if (!cur || (Number(r.upd) || 0) > (Number(cur.upd) || 0)) { map.set(r.id, r); changed = true; }
+    });
+    if (changed) { items = Array.from(map.values()); save(); }
+    return changed;
+  }
+
+  /* ---------- 화면 ---------- */
+  function setSync(state, msg) {
+    const dot = $("#shareDot");
+    const txt = $("#shareSyncText");
+    if (dot) dot.className = "dot" + (state ? " " + state : "");
+    if (txt) txt.textContent = msg;
+  }
+  function flash(msg, isErr) {
+    const el = $("#shareSendMsg");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "share-hint share-flash" + (isErr ? " err" : "");
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => { el.textContent = ""; el.className = "share-hint"; }, 4200);
+  }
+
+  function listOf(kindFilter) {
+    return items
+      .filter((it) => !it.deleted && kindFilter(it))
+      .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+  }
+
+  function itemHTML(it, opts) {
+    const o = opts || {};
+    const tags = [];
+    if (o.isReply) tags.push('<span class="share-tag reply">답장</span>');
+    else if (it.kind === "review") tags.push('<span class="share-tag review">1차 점검</span>');
+    else tags.push('<span class="share-tag memo">메모</span>');
+    if (o.isReply && o.unread) tags.push('<span class="share-tag new">NEW</span>');
+    if (o.replied) tags.push('<span class="share-tag reply">✓ 답장 옴</span>');
+    const text = String(it.text || "");
+    const long = text.length > 260;
+    return `<div class="share-item ${o.isReply ? "reply" : ""} ${o.isReply && o.unread ? "unread" : ""}" data-item="${esc(it.id)}">
+      <div class="share-item-head">${tags.join("")}<span>${esc(fmtTime(it.ts || it.upd))}</span>${long ? `<span>${text.length}자</span>` : ""}</div>
+      <div class="share-text ${long && !o.open ? "clip" : ""}" data-text>${esc(text)}</div>
+      <div class="share-item-actions">
+        <button class="sm-btn primary" data-act="copy">📋 전체 복사</button>
+        ${long ? '<button class="sm-btn" data-act="toggle">펼치기</button>' : ""}
+        <button class="sm-btn danger" data-act="del">삭제</button>
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    const sent = listOf((it) => it.from !== "chuchu" && it.kind !== "clip");
+    const recv = listOf((it) => it.from === "chuchu");
+    const replyTo = {};
+    recv.forEach((r) => { if (r.replyTo) replyTo[r.replyTo] = true; });
+
+    const sentBox = $("#shareSentList");
+    if (sentBox) {
+      sentBox.innerHTML = sent.map((it) => itemHTML(it, { replied: !!replyTo[it.id] })).join("");
+    }
+    const recvBox = $("#shareRecvList");
+    if (recvBox) {
+      recvBox.innerHTML = recv.map((it) => itemHTML(it, { isReply: true, unread: !readIds[it.id] })).join("");
+    }
+    const cnt = $("#shareOutCount");
+    if (cnt) cnt.textContent = sent.length ? `${sent.length}개` : "";
+    const newCount = recv.filter((r) => !readIds[r.id]).length;
+    const tabBtn = document.querySelector('[data-tab="share"]');
+    if (tabBtn) tabBtn.textContent = newCount ? `💬 공유함 ${newCount}` : "💬 공유함";
+
+    renderClip();
+  }
+
+  function renderClip() {
+    const area = $("#shareClipInput");
+    const meta = $("#shareClipMeta");
+    if (!area) return;
+    const clip = items.find((it) => it.id === CLIP_ID && !it.deleted);
+    const text = clip ? String(clip.text || "") : "";
+    if (document.activeElement !== area && area.value !== text) area.value = text;
+    if (meta) {
+      meta.textContent = clip && clip.upd ? `마지막 저장 ${fmtTime(clip.upd)} · 적으면 2초 뒤 자동 저장` : "적으면 2초 뒤 자동 저장";
+    }
+  }
+
+  function showConnected(connected) {
+    const setup = $("#shareSetup");
+    const main = $("#shareMain");
+    if (setup) setup.hidden = !!connected;
+    if (main) main.hidden = !connected;
+  }
+
+  /* ---------- 연결 ---------- */
+  async function connect(rawCode) {
+    const c = String(rawCode || "").trim();
+    if (!c) return false;
+    code = c;
+    try { localStorage.setItem(LS_CODE, c); } catch (e) {}
+    topic = "romi-" + (await sha256Hex(c)).slice(0, 20);
+    showConnected(true);
+    setSync("wait", "동기화 중...");
+    await sync(true);
+    return true;
+  }
+
+  /* ---------- 동기화 ---------- */
+  async function sync(manual) {
+    if (!topic) return;
+    if (busy) return;
+    busy = true;
+    setSync("wait", manual ? "새로고침 중..." : "동기화 중...");
+    let ok = true;
+    try {
+      const remote = await pull();
+      const changed = mergeRemote(remote);
+      if (changed) render();
+      // 중계 서버에 없는 내 기록은 다시 올려 둔다 (캐시가 비어도 사라지지 않게)
+      const have = new Set((remote || []).map((r) => r.id));
+      const missing = items.filter((it) => !have.has(it.id) && Number(it.upd) > 0).slice(-6);
+      for (const it of missing) { await publish(it); }
+      lastSyncAt = Date.now();
+      setSync("ok", `동기화 완료 · ${fmtTime(lastSyncAt)}`);
+      render();
+    } catch (e) {
+      ok = false;
+      setSync("err", "중계 서버 연결 안 됨 · 이 기기에는 저장됨");
+    } finally {
+      busy = false;
+    }
+    return ok;
+  }
+
+  function startPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      const active = document.querySelector("#tab-share.active");
+      if (active && !document.hidden) sync(false);
+    }, 45000);
+  }
+
+  /* ---------- 보내기 ---------- */
+  async function sendDraft() {
+    const ta = $("#shareDraftInput");
+    if (!ta) return;
+    const text = (ta.value || "").trim();
+    if (!text) { flash("보낼 내용을 먼저 붙여넣어 주세요", true); ta.focus(); return; }
+    if (text.length > MAX_LEN) { flash(`너무 길어요 (${text.length}자 · 최대 ${MAX_LEN}자)`, true); return; }
+    const item = {
+      id: uid(),
+      from: "yeeun",
+      kind: draftKind,
+      text: text,
+      ts: Date.now(),
+      upd: Date.now(),
+    };
+    items.push(item);
+    save();
+    render();
+    ta.value = "";
+    const ok = await publish(item);
+    if (ok) flash(draftKind === "review" ? "보냈어요! 추추가 점검해서 답장 올려줄게요" : "보냈어요! 폰에서 열면 바로 보여요");
+    else flash("중계 서버에 못 보냈어요. 이 기기에는 저장돼 있어요 — 새로고침 한 번 눌러 주세요", true);
+    if (ok) { setSync("ok", `보냄 · ${fmtTime(Date.now())}`); lastSyncAt = Date.now(); }
+  }
+
+  function deleteItem(id) {
+    const it = items.find((x) => x.id === id);
+    if (!it) return;
+    it.deleted = true;
+    it.text = "";
+    it.upd = Date.now();
+    save();
+    render();
+    publish(it);
+  }
+
+  /* ---------- 임시 메모 ---------- */
+  function pushClip(silent) {
+    const area = $("#shareClipInput");
+    if (!area) return;
+    const text = area.value;
+    let it = items.find((x) => x.id === CLIP_ID);
+    if (!it) { it = { id: CLIP_ID, from: "yeeun", kind: "clip", text: text, ts: Date.now(), upd: Date.now() }; items.push(it); }
+    else { it.text = text; it.deleted = false; it.upd = Date.now(); }
+    save();
+    renderClip();
+    if (!silent) publish(it);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    const syncBtn = $("#shareSyncBtn");
+    if (syncBtn) syncBtn.onclick = () => sync(true);
+
+    $$("#shareSetup .kind-btn").forEach(() => {});
+
+    const connectBtn = $("#shareConnectBtn");
+    if (connectBtn) connectBtn.onclick = async () => {
+      const v = ($("#shareCodeInput") || {}).value || "";
+      if (!v.trim()) { const m = $("#shareSetupMsg"); if (m) m.textContent = "코드를 입력해 주세요."; return; }
+      const m = $("#shareSetupMsg");
+      if (m) m.textContent = "연결 중...";
+      const ok = await connect(v);
+      if (m && ok) m.textContent = "";
+    };
+    const codeInput = $("#shareCodeInput");
+    if (codeInput) codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (connectBtn) connectBtn.click(); } });
+
+    $$("#tab-share .kind-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        draftKind = btn.dataset.kind || "memo";
+        $$("#tab-share .kind-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    const sendBtn = $("#shareSendBtn");
+    if (sendBtn) sendBtn.onclick = sendDraft;
+
+    const pasteBtn = $("#sharePasteBtn");
+    if (pasteBtn) pasteBtn.onclick = async () => {
+      const ta = $("#shareDraftInput");
+      if (!ta) return;
+      try {
+        const t = await navigator.clipboard.readText();
+        if (t) { ta.value = t; flash("붙여넣었어요"); }
+        else flash("클립보드가 비어 있어요", true);
+      } catch (e) { ta.focus(); flash("붙여넣기는 직접 해 주세요 (길게 눌러 붙여넣기)", true); }
+    };
+
+    const draft = $("#shareDraftInput");
+    if (draft) draft.addEventListener("input", () => {
+      const meta = $("#shareDraftMeta");
+      if (meta) meta.textContent = draft.value ? `${draft.value.length}자` : "";
+    });
+
+    ["#shareSentList", "#shareRecvList"].forEach((sel) => {
+      const box = $(sel);
+      if (!box) return;
+      box.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button[data-act]");
+        if (!btn) return;
+        const card = btn.closest("[data-item]");
+        if (!card) return;
+        const id = card.dataset.item;
+        const it = items.find((x) => x.id === id);
+        if (!it) return;
+        if (btn.dataset.act === "copy") {
+          copyText(String(it.text || ""));
+          const prev = btn.textContent;
+          btn.textContent = "✓ 복사됨";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } else if (btn.dataset.act === "del") {
+          if (confirm("이 기록을 지울까요? (다른 기기에서도 지워져요)")) deleteItem(id);
+        } else if (btn.dataset.act === "toggle") {
+          const txt = card.querySelector("[data-text]");
+          if (txt) {
+            const clipped = txt.classList.toggle("clip");
+            btn.textContent = clipped ? "펼치기" : "접기";
+          }
+        }
+        if (it && it.from === "chuchu" && !readIds[id]) { readIds[id] = 1; saveRead(); render(); }
+      });
+    });
+
+    const clip = $("#shareClipInput");
+    if (clip) clip.addEventListener("input", () => {
+      clearTimeout(clipTimer);
+      clipTimer = setTimeout(() => pushClip(false), 1600);
+    });
+    const clipCopy = $("#shareClipCopy");
+    if (clipCopy) clipCopy.onclick = () => {
+      const v = ($("#shareClipInput") || {}).value || "";
+      if (!v.trim()) { flash("메모가 비어 있어요", true); return; }
+      copyText(v);
+      clipCopy.textContent = "✓ 복사됨";
+      setTimeout(() => { clipCopy.textContent = "📋 복사"; }, 1500);
+    };
+    const clipClear = $("#shareClipClear");
+    if (clipClear) clipClear.onclick = () => {
+      const area = $("#shareClipInput");
+      if (!area) return;
+      if (!area.value) return;
+      area.value = "";
+      pushClip(false);
+      flash("메모를 지웠어요");
+    };
+
+    window.addEventListener("focus", () => {
+      if (document.querySelector("#tab-share.active") && topic) sync(false);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && document.querySelector("#tab-share.active") && topic) sync(false);
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  async function init() {
+    load();
+    bind();
+    render();
+    startPolling();
+
+    const params = new URLSearchParams(location.search);
+    const fromUrl = (params.get("c") || "").trim();
+    if (fromUrl) {
+      params.delete("c");
+      const q = params.toString();
+      try { history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + "#share"); } catch (e) {}
+    }
+
+    if (fromUrl) {
+      await connect(fromUrl);
+    } else if (code) {
+      topic = "romi-" + (await sha256Hex(code)).slice(0, 20);
+      showConnected(true);
+      sync(true);
+    } else {
+      showConnected(false);
+      setSync("", "연결 코드 필요");
+    }
+
+    if (location.hash === "#share") {
+      const btn = document.querySelector('[data-tab="share"]');
+      if (btn) btn.click();
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
 </script>
 </body>
 </html>
