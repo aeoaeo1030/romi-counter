@@ -2565,6 +2565,14 @@ loadAeolog();
     });
   }
 
+  function markVisibleRead() {
+    let changed = false;
+    items.forEach((it) => {
+      if (it.from === "chuchu" && !it.deleted && !readIds[it.id]) { readIds[it.id] = 1; changed = true; }
+    });
+    if (changed) { saveRead(); render(); }
+  }
+
   /* ---------- 시작 ---------- */
   async function init() {
     load();
@@ -2591,9 +2599,12 @@ loadAeolog();
       setSync("", "연결 코드 필요");
     }
 
+    const shareTabBtn = document.querySelector('[data-tab="share"]');
+    if (shareTabBtn) shareTabBtn.addEventListener("click", () => setTimeout(markVisibleRead, 1500));
+
     if (location.hash === "#share") {
-      const btn = document.querySelector('[data-tab="share"]');
-      if (btn) btn.click();
+      if (shareTabBtn) shareTabBtn.click();
+      setTimeout(markVisibleRead, 1500);
     }
   }
 
