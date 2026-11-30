@@ -2091,6 +2091,7 @@ loadAeolog();
   let pollTimer = null;
   let draftKind = "review";
   let clipTimer = null;
+  let clipPublishedText = null;
   let flashTimer = null;
 
   const $ = (s) => document.querySelector(s);
@@ -2325,7 +2326,7 @@ loadAeolog();
     if (!area) return;
     const clip = items.find((it) => it.id === CLIP_ID && !it.deleted);
     const text = clip ? String(clip.text || "") : "";
-    if (document.activeElement !== area && area.value !== text) area.value = text;
+    if (document.activeElement !== area && area.value !== text) { area.value = text; clipPublishedText = text; }
     if (meta) {
       meta.textContent = clip && clip.upd ? `마지막 저장 ${fmtTime(clip.upd)} · 적으면 2초 뒤 자동 저장` : "적으면 2초 뒤 자동 저장";
     }
@@ -2408,6 +2409,8 @@ loadAeolog();
     save();
     render();
     ta.value = "";
+    const dm = $("#shareDraftMeta");
+    if (dm) dm.textContent = "";
     const ok = await publish(item);
     if (ok) flash(draftKind === "review" ? "보냈어요! 추추가 점검해서 답장 올려줄게요" : "보냈어요! 폰에서 열면 바로 보여요");
     else flash("중계 서버에 못 보냈어요. 이 기기에는 저장돼 있어요 — 새로고침 한 번 눌러 주세요", true);
@@ -2430,12 +2433,15 @@ loadAeolog();
     const area = $("#shareClipInput");
     if (!area) return;
     const text = area.value;
+    if (!silent && text === clipPublishedText) return;
     let it = items.find((x) => x.id === CLIP_ID);
+    const changed = !it || it.text !== text;
     if (!it) { it = { id: CLIP_ID, from: "yeeun", kind: "clip", text: text, ts: Date.now(), upd: Date.now() }; items.push(it); }
-    else { it.text = text; it.deleted = false; it.upd = Date.now(); }
+    else if (changed) { it.text = text; it.deleted = false; it.upd = Date.now(); }
+    else if (it.deleted) { it.deleted = false; it.upd = Date.now(); }
     save();
     renderClip();
-    if (!silent) publish(it);
+    if (!silent) { clipPublishedText = text; publish(it); }
   }
 
   /* ---------- 이벤트 ---------- */
@@ -2459,8 +2465,6 @@ loadAeolog();
       if (setup) setup.hidden = true;
       if (main) main.hidden = !topic;
     };
-
-    $$("#shareSetup .kind-btn").forEach(() => {});
 
     const connectBtn = $("#shareConnectBtn");
     if (connectBtn) connectBtn.onclick = async () => {
@@ -2533,7 +2537,7 @@ loadAeolog();
     const clip = $("#shareClipInput");
     if (clip) clip.addEventListener("input", () => {
       clearTimeout(clipTimer);
-      clipTimer = setTimeout(() => pushClip(false), 1600);
+      clipTimer = setTimeout(() => pushClip(false), 2000);
     });
     const clipCopy = $("#shareClipCopy");
     if (clipCopy) clipCopy.onclick = () => {
