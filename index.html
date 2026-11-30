@@ -2373,6 +2373,7 @@ loadAeolog();
       lastSyncAt = Date.now();
       setSync("ok", `동기화 완료 · ${fmtTime(lastSyncAt)}`);
       render();
+      if (document.querySelector("#tab-share.active")) setTimeout(markVisibleRead, 1200);
     } catch (e) {
       ok = false;
       setSync("err", "중계 서버 연결 안 됨 · 이 기기에는 저장됨");
@@ -2387,7 +2388,7 @@ loadAeolog();
     pollTimer = setInterval(() => {
       const active = document.querySelector("#tab-share.active");
       if (active && !document.hidden) sync(false);
-    }, 45000);
+    }, 25000);
   }
 
   /* ---------- 보내기 ---------- */
@@ -2600,7 +2601,10 @@ loadAeolog();
     }
 
     const shareTabBtn = document.querySelector('[data-tab="share"]');
-    if (shareTabBtn) shareTabBtn.addEventListener("click", () => setTimeout(markVisibleRead, 1500));
+    if (shareTabBtn) shareTabBtn.addEventListener("click", () => {
+      setTimeout(markVisibleRead, 1500);
+      setTimeout(() => sync(false), 300);
+    });
 
     if (location.hash === "#share") {
       if (shareTabBtn) shareTabBtn.click();
