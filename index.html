@@ -726,6 +726,7 @@
     <div class="panel">
       <div class="picks-filter" id="picksFilter">
         <button class="pf-btn active" data-pf="all">전체 보기</button>
+        <button class="pf-btn" data-pf="jeju_special">제주 특별관</button>
         <button class="pf-btn" data-pf="myrealtrip">마이리얼트립</button>
         <button class="pf-btn" data-pf="yeogi">여기어때</button>
         <button class="pf-btn" data-pf="agoda">아고다</button>
@@ -1275,7 +1276,7 @@ function renderPicks() {
   document.getElementById("picksContainer").innerHTML = list.map(p => `
     <div class="pick-group">
       <div class="pick-group-head">
-        <div class="pick-group-title">${p.name} TOP 5</div>
+        <div class="pick-group-title">${p.name} TOP ${p.items.length}</div>
         <div class="pick-group-badge">${p.badge}</div>
       </div>
       ${p.items.map(item => {
