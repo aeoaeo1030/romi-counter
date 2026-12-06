@@ -1013,15 +1013,16 @@ function parseNaverXML(xmlText) {
 function latestPostDate() {
   return state.posts.length ? state.posts[0].date : "";
 }
-function finishSync(kind, freshOk) {
+function finishSync(kind) {
   state.lastSync = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
   saveState(); render();
   const newest = latestPostDate() || "기록 없음";
   const st = document.getElementById("syncStatus");
-  if (freshOk) {
-    st.textContent = `${kind} 동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 · 최신 글 ${newest}`;
+  const label = kind ? kind + " " : "";
+  if (newest >= kstTodayStr()) {
+    st.textContent = `${label}동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 · 최신 글 ${newest}`;
   } else {
-    st.textContent = `저장된 기록 ${state.posts.length}개 · 최신 글 ${newest} · 실시간 확인은 잠시 뒤 자동으로 다시 시도해요`;
+    st.textContent = `${label}기록 ${state.posts.length}개 · 최신 글 ${newest} (오늘 새 글은 다시 확인해서 자동 반영돼요)`;
   }
 }
 async function syncRSS() {
@@ -1032,7 +1033,7 @@ async function syncRSS() {
   let cameFromFile = false;
 
   try {
-    // 1. Local posts.json (auto-committed from Naver RSS by GitHub Actions every 30 min)
+    // 1. Local posts.json (kept in step with Naver RSS by scripts/sync_posts.py)
     const pjRes = await fetch(`./posts.json?t=${cb}`, { cache: "no-store" });
     if (pjRes.ok) {
       const fresh = await pjRes.json();
@@ -1044,11 +1045,11 @@ async function syncRSS() {
   } catch (e) {}
 
   // Saved file already has today's post(s): nothing more to fetch.
-  if (cameFromFile && latestPostDate() >= today) { finishSync("발행 기록", true); return; }
+  if (cameFromFile && latestPostDate() >= today) { finishSync("발행 기록"); return; }
 
   // Saved file is behind (and it is at most 10 min since the last live try): don't hammer the RSS.
   if (Date.now() - (state.lastLiveTry || 0) < 10 * 60 * 1000) {
-    finishSync("", cameFromFile);
+    finishSync("");
     return;
   }
   state.lastLiveTry = Date.now();
@@ -1069,7 +1070,7 @@ async function syncRSS() {
         };
       }).filter(p => p.link && !isNaN(new Date(p.date).getTime()));
       state.posts = mergePosts(state.posts, fresh);
-      finishSync("실시간 RSS", true);
+      finishSync("실시간 RSS");
       return;
     }
   } catch (e) {}
@@ -1083,13 +1084,13 @@ async function syncRSS() {
       const fresh = parseNaverXML(xmlText);
       if (fresh.length > 0) {
         state.posts = mergePosts(state.posts, fresh);
-        finishSync("실시간 RSS", true);
+        finishSync("실시간 RSS");
         return;
       }
     }
   } catch (e) {}
 
-  finishSync("", cameFromFile);
+  finishSync("");
 }
 document.getElementById("syncBtn").onclick = syncRSS;
 render();
