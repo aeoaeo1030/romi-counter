@@ -865,10 +865,11 @@ function loadState() {
       posts: mergePosts(SEED_POSTS, raw.posts || []),
       manual: raw.manual || {},
       goal: raw.goal || 2,
-      lastSync: raw.lastSync || null
+      lastSync: raw.lastSync || null,
+      lastLiveTry: raw.lastLiveTry || 0
     };
   } catch {
-    return { posts: SEED_POSTS, manual: {}, goal: 2, lastSync: null };
+    return { posts: SEED_POSTS, manual: {}, goal: 2, lastSync: null, lastLiveTry: 0 };
   }
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -1009,27 +1010,72 @@ function parseNaverXML(xmlText) {
   }).filter(p => p.link);
 }
 
+function latestPostDate() {
+  return state.posts.length ? state.posts[0].date : "";
+}
+function finishSync(kind, freshOk) {
+  state.lastSync = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  saveState(); render();
+  const newest = latestPostDate() || "기록 없음";
+  const st = document.getElementById("syncStatus");
+  if (freshOk) {
+    st.textContent = `${kind} 동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 · 최신 글 ${newest}`;
+  } else {
+    st.textContent = `저장된 기록 ${state.posts.length}개 · 최신 글 ${newest} · 실시간 확인은 잠시 뒤 자동으로 다시 시도해요`;
+  }
+}
 async function syncRSS() {
   const st = document.getElementById("syncStatus");
   st.textContent = "todayromi 최신 글 불러오는 중...";
   const cb = Date.now();
+  const today = kstTodayStr();
+  let cameFromFile = false;
+
   try {
-    // 1. Local posts.json (updated directly from Naver RSS)
+    // 1. Local posts.json (auto-committed from Naver RSS by GitHub Actions every 30 min)
     const pjRes = await fetch(`./posts.json?t=${cb}`, { cache: "no-store" });
     if (pjRes.ok) {
       const fresh = await pjRes.json();
       if (Array.isArray(fresh) && fresh.length > 0) {
         state.posts = mergePosts(state.posts, fresh);
-        state.lastSync = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-        saveState(); render();
-        st.textContent = `동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 기록`;
-        return;
+        cameFromFile = true;
       }
     }
   } catch (e) {}
 
+  // Saved file already has today's post(s): nothing more to fetch.
+  if (cameFromFile && latestPostDate() >= today) { finishSync("발행 기록", true); return; }
+
+  // Saved file is behind (and it is at most 10 min since the last live try): don't hammer the RSS.
+  if (Date.now() - (state.lastLiveTry || 0) < 10 * 60 * 1000) {
+    finishSync("", cameFromFile);
+    return;
+  }
+  state.lastLiveTry = Date.now();
+
   try {
-    // 2. Direct XML via allorigins (no cache)
+    // 2. Live read through rss2json (nearest posts, Korean time conversion)
+    const api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(RSS_URL + "?t=" + cb);
+    const res = await fetch(api, { cache: "no-store" });
+    const data = await res.json();
+    if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+      const fresh = data.items.map(it => {
+        const dt = new Date(String(it.pubDate).replace(" ", "T") + "Z");
+        const kst = new Date(dt.getTime() + 9 * 3600 * 1000);
+        return {
+          title: it.title, link: it.link,
+          category: (it.categories && it.categories[0]) || "기타",
+          date: kst.toISOString().slice(0, 10), time: kst.toISOString().slice(11, 16)
+        };
+      }).filter(p => p.link && !isNaN(new Date(p.date).getTime()));
+      state.posts = mergePosts(state.posts, fresh);
+      finishSync("실시간 RSS", true);
+      return;
+    }
+  } catch (e) {}
+
+  try {
+    // 3. Last resort: Naver RSS XML through allorigins
     const rawUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_URL + "?t=" + cb)}`;
     const res = await fetch(rawUrl, { cache: "no-store" });
     if (res.ok) {
@@ -1037,37 +1083,13 @@ async function syncRSS() {
       const fresh = parseNaverXML(xmlText);
       if (fresh.length > 0) {
         state.posts = mergePosts(state.posts, fresh);
-        state.lastSync = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-        saveState(); render();
-        st.textContent = `실시간 동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 기록`;
+        finishSync("실시간 RSS", true);
         return;
       }
     }
   } catch (e) {}
 
-  try {
-    // 3. Fallback: rss2json
-    const api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(RSS_URL);
-    const res = await fetch(api);
-    const data = await res.json();
-    if (data.status === "ok" && Array.isArray(data.items)) {
-      const fresh = data.items.map(it => {
-        const dt = new Date(it.pubDate.replace(" ", "T") + "Z");
-        const kst = new Date(dt.getTime() + 9 * 3600 * 1000);
-        return {
-          title: it.title, link: it.link,
-          category: (it.categories && it.categories[0]) || "기타",
-          date: kst.toISOString().slice(0, 10), time: kst.toISOString().slice(11, 16)
-        };
-      });
-      state.posts = mergePosts(state.posts, fresh);
-      state.lastSync = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-      saveState(); render();
-      st.textContent = `동기화 완료 (${state.lastSync}) · 총 ${state.posts.length}개 기록`;
-      return;
-    }
-  } catch (e) {}
-  st.textContent = "실시간 RSS 연결이 잠시 막혀 저장된 최신 기록을 보여주고 있어요";
+  finishSync("", cameFromFile);
 }
 document.getElementById("syncBtn").onclick = syncRSS;
 render();
