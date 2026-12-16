@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🍍 오키나와 파인애플 파크 수정본 · ROMI TRIP</title>
+<style>
+  :root {
+    --bg: #FAF6F0; --card: #FFFFFF; --ink: #2B2520; --muted: #7C736A;
+    --line: #EBE4DA; --accent: #C86A42; --accent-soft: #F9EDE6; --green: #2F7D4C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px 14px 48px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand span { color: var(--accent); }
+  .back { font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 6px 11px; border-radius: 10px; background: #fff; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(43,37,32,0.03);
+  }
+  .sec-title { font-weight: 800; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .btn {
+    appearance: none; border: 0; border-radius: 11px; padding: 10px 14px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff; width: 100%;
+  }
+  .btn.soft { background: var(--accent-soft); color: var(--accent); }
+  .btn.done { background: var(--green) !important; color: #fff !important; }
+  .status { font-size: 12.5px; color: var(--green); font-weight: 700; margin-top: 7px; min-height: 18px; }
+  .preview {
+    background: #FCFBF9; border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word;
+    max-height: 360px; overflow-y: auto; margin-bottom: 10px;
+  }
+  .tbl-wrap { overflow-x: auto; margin-bottom: 10px; }
+  table.blog-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+  table.blog-tbl th, table.blog-tbl td { border: 1px solid #d7dee8; padding: 9px 11px; text-align: left; }
+  table.blog-tbl th { background: #eef3fb; font-weight: 700; color: #243b53; }
+  .title-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; }
+  .mini-btn { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+  .mini-btn.done { background: var(--green); color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">🍍 <span>오키나와 파인애플 파크</span> 수정본</div>
+    <a class="back" href="index.html">← 로미 카운터 홈</a>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">1. 라미 스타일 추천 제목</div>
+    <div class="hint">기존 키워드 공식에 클릭 훅(현장가 비교/후기)만 더한 버전이야.</div>
+    <div class="title-row">
+      <span>오키나와 파인애플 파크 입장권 클룩 가격 현장 비교 아이랑 후기</span>
+      <button class="mini-btn" onclick="copyText(this, '오키나와 파인애플 파크 입장권 클룩 가격 현장 비교 아이랑 후기')">복사</button>
+    </div>
+    <div class="title-row">
+      <span>오키나와 나고 파인애플 파크 비올때 아이랑 입장료 클룩 할인 비교</span>
+      <button class="mini-btn" onclick="copyText(this, '오키나와 나고 파인애플 파크 비올때 아이랑 입장료 클룩 할인 비교')">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">2. 네이버 붙여넣기용 비교표</div>
+    <div class="hint">아래 [📋 표 복사] 누르고 네이버 블로그 에디터에서 길게 눌러 '붙여넣기' 하면 표로 들어가!</div>
+    <div class="tbl-wrap" id="tblWrap"></div>
+    <button class="btn" id="copyTblBtn" onclick="copyTable()">📋 표 복사 (네이버 붙여넣기용)</button>
+    <div class="status" id="tblStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">3. 수정본 본문 (모바일 줄바꿈)</div>
+    <div class="hint">본문 중간 [📊 비교표 붙여넣기 자리]를 지우고 위 표를 붙여넣으면 돼!</div>
+    <div class="preview" id="bodyBox"></div>
+    <button class="btn soft" onclick="copyEl(this, 'bodyBox', 'bodyStatus')">📋 본문 전체 복사</button>
+    <div class="status" id="bodyStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">4. 해시태그</div>
+    <div class="preview" id="tagBox" style="max-height:none;">#오키나와파인애플파크 #나고파인애플파크 #오키나와가족여행 #오키나와아이랑 #파인애플파크입장료 #오키나와비올때 #오키나와실내여행 #오키나와어린이동반 #오키나와투어 #파인애플파크티켓 #오키나와액티비티 #나고여행 #오키나와여행 #클룩오키나와 #오키나와반나절코스 #가족여행오키나와</div>
+    <button class="btn soft" onclick="copyEl(this, 'tagBox', 'tagStatus')">📋 태그 복사</button>
+    <div class="status" id="tagStatus"></div>
+  </div>
+</div>
+
+<script>
+const TABLE_DATA = {
+  head: ["구분", "현장 구매", "클룩 사전 예매"],
+  rows: [
+    ["성인(16세↑)", "1,500엔 (약 1.4만 원대)", "12,400원~"],
+    ["확정 방식", "매표소 대기 구매", "예약 즉시 확정"],
+    ["유효기간", "당일 한정", "180일 동안 유효"],
+    ["취소 규정", "현장 기준", "취소 불가"]
+  ]
+};
+
+const BODY_TEXT = `오키나와 여행 중에
+비 오거나 너무 더운 날,
+아이랑 갈 만한 곳 찾으면
+일정 짜기 애매해지죠.
+
+나고 파인애플 파크는
+열차 타고 들어가서
+전동카트로 편하게 돌고,
+먹거리·기념품까지 실내 위주라
+날씨 영향을 덜 받는 곳이에요.
+
+현장 성인 정가는 1,500엔(약 14,000원대)인데
+클룩에서 미리 예매하면 12,400원이에요.
+4인 가족 기준으로 보면
+입장료만 약 6,000~7,000원대 아껴서
+현장 아이스크림 값 하나가 빠집니다.
+
+>>오키나와 파인애플 파크 입장권 보기<< https://3ha.in/r/1094180?event_type=link
+
+
+클룩 입장권 가격과 조건 비교
+
+12월 16일 클룩 기준
+오키나와 나고 파인애플 파크 입장권은
+12,400원부터 시작하고,
+평점 4.6점(후기 570건)이에요.
+
+[📊 비교표 붙여넣기 자리]
+
+결제 전에 클룩 상품 페이지에서
+추가 쿠폰(금액대별 할인)이 붙는지도
+같이 확인해 보면 더 알뜰해요.
+단, 취소 불가 옵션이라
+날짜·인원 확정 후 결제하는 게 좋습니다.
+
+>>파인애플 파크 날짜별 가격 확인<< https://3ha.in/r/1094180?event_type=link
+
+
+열차·카트로 즐기는 파인애플 밭
+
+입장 방식부터 아이들이 좋아할 구조예요.
+
+주차장에서 노란 파인애플 열차를 타고
+입구까지 이동하는 걸로 시작하거든요.
+
+안으로 들어가면
+자동운전 전동카트(파인애플호)를 타고
+파인애플 밭이랑 열대 식물 사이를
+천천히 돌아보게 돼요.
+
+운전 조작 없이 레일 따라 움직이고
+앞에 핸들 모형도 달려 있어서
+아이가 직접 운전하는 기분을 내고,
+한국어 음성 안내도 선택할 수 있어요.
+
+많이 걷지 않아도 돼서
+어린 아이 동반 가족한테는
+체력 부담이 확실히 적습니다 ✨
+
+>>파인애플 파크 카트 체험 자세히 보기<< https://3ha.in/r/1094180?event_type=link
+
+
+공중 산책로와 공룡 구역 즐기기
+
+전동카트 코스 이후에는
+공중 산책로를 따라 걸으면서
+열대 식물을 가까이 볼 수 있어요.
+
+특히 공룡을 좋아하는 아이라면
+중간에 나오는 공룡 구역이
+하이라이트예요!
+
+움직이고 소리 나는 공룡 모형들이
+수풀 사이에 숨어 있어서
+유치원~초등 저학년 아이들 반응이
+가장 좋았던 코스거든요 😊
+
+카트 코스 끝나고
+바로 공룡 구역으로 이어지니까
+지루할 틈 없이 동선이 자연스러워요.
+
+>>파인애플 파크 공룡구역 후기 보기<< https://3ha.in/r/1094180?event_type=link
+
+
+파인애플 테마 먹거리와 기념품점
+
+한 바퀴 돌고 나오면
+통째로 파인애플 빙수,
+파인애플 소프트아이스크림,
+파인애플 카스테라까지
+디저트 코스가 바로 이어져요.
+
+시식 코너랑 기념품 매장이 커서
+가족 선물 고르는 재미도 있고,
+아이스크림부터 하나 먹고
+천천히 둘러보면 1~2시간이 금방 가요 ㅎㅎ
+
+>>파인애플 파크 먹거리 구성 확인<< https://3ha.in/r/1094180?event_type=link
+
+
+운영 시간과 나고 위치
+
+운영 시간은 10:00~18:00이고,
+입장 마감은 17:30이에요.
+
+위치는 오키나와 북부 나고 지역이라
+남부 나하에서 이동할 땐
+소요 시간을 넉넉히 잡아야 해요.
+
+보통 츄라우미 수족관이나
+북부 다른 일정이랑 묶어서
+오전·오후 반나절 코스로 넣는 게
+동선상 가장 깔끔합니다!
+
+>>나고 파인애플 파크 위치 및 오시는 길<< https://3ha.in/r/1094180?event_type=link
+
+
+💡 이런 가족에게 추천해요
+
+✔️ 비 오는 날·한낮 더위 피할 실내외 코스 찾을 때
+✔️ 많이 걷기 힘들어하는 유아·초등 저학년 동반
+✔️ 북부 일정 중 1~2시간 알차게 채우고 싶을 때
+
+현장 정가보다 미리 예매하는 쪽이
+가격도 아끼고 입장도 편하니까
+출발 전에 날짜·취소 규정만 체크해 보세요!❤️🔥
+
+>>오키나와 파인애플 파크 입장권 예약하기<< https://3ha.in/r/1094180?event_type=link
+
+📌 함께 보면 좋은 오키나와·일본 여행 글
+(여기에 내 블로그 다른 일본/오키나와 글 링크 2~3개 달기!)`;
+
+document.getElementById("bodyBox").textContent = BODY_TEXT;
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function buildTableHTML() {
+  const ths = TABLE_DATA.head.map(h => `<th style="border:1px solid #d7dee8;padding:9px 11px;background:#eef3fb;font-weight:700;text-align:left;">${esc(h)}</th>`).join("");
+  const trs = TABLE_DATA.rows.map(r => `<tr>${r.map(c => `<td style="border:1px solid #d7dee8;padding:9px 11px;text-align:left;">${esc(c)}</td>`).join("")}</tr>`).join("");
+  return `<table style="border-collapse:collapse;width:100%;font-size:14px;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+
+(function renderTable() {
+  const ths = TABLE_DATA.head.map(h => `<th>${esc(h)}</th>`).join("");
+  const trs = TABLE_DATA.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  document.getElementById("tblWrap").innerHTML = `<table class="blog-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+})();
+
+async function copyTable() {
+  const html = buildTableHTML();
+  const tsv = [TABLE_DATA.head.join("\t"), ...TABLE_DATA.rows.map(r => r.join("\t"))].join("\n");
+  const btn = document.getElementById("copyTblBtn");
+  const st = document.getElementById("tblStatus");
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([tsv], { type: "text/plain" })
+      })]);
+    } else {
+      await navigator.clipboard.writeText(tsv);
+    }
+    btn.textContent = "✓ 표 복사됨";
+    btn.classList.add("done");
+    st.textContent = "복사 완료! 네이버 블로그 글쓰기에서 붙여넣기 해봐.";
+    setTimeout(() => { btn.textContent = "📋 표 복사 (네이버 붙여넣기용)"; btn.classList.remove("done"); }, 2500);
+  } catch (e) {
+    st.textContent = "복사 실패: 브라우저 권한을 확인해 줘.";
+  }
+}
+
+async function copyText(btn, txt) {
+  await navigator.clipboard.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "✓ 복사됨";
+  btn.classList.add("done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 2000);
+}
+
+async function copyEl(btn, boxId, stId) {
+  const txt = document.getElementById(boxId).textContent;
+  await navigator.clipboard.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "✓ 복사됨";
+  btn.classList.add("done");
+  document.getElementById(stId).textContent = "클립보드에 복사됐어!";
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 2000);
+}
+</script>
+</body>
+</html>
