@@ -1,0 +1,88 @@
+{
+  "updated": "2026-12-31",
+  "items": [
+    {
+      "kind": "TOUR",
+      "kind_ko": "투어",
+      "city": "다낭",
+      "title": "다낭 바나힐 & 호이안 퍼펙트 원데이 투어",
+      "desc": "케이블카 입장료·점심·저녁·한국어 가이드까지 포함, 76,342원~",
+      "url": "https://myrealt.rip/17gvmc9",
+      "partner": "마이리얼트립",
+      "cta": "예약하러 가기",
+      "keywords": ["바나힐", "호이안", "다낭", "원데이 투어", "한국어 가이드"],
+      "blog": "https://blog.naver.com/todayromi/224534205471"
+    },
+    {
+      "kind": "STAY",
+      "kind_ko": "숙소",
+      "city": "속초",
+      "title": "카시아 속초 패밀리 스위트",
+      "desc": "패밀리 클럽 라운지·스위트 요금을 룸타입별로 비교",
+      "url": "https://myrealt.rip/153bFe8",
+      "partner": "마이리얼트립",
+      "cta": "객실 보기",
+      "keywords": ["카시아", "속초", "패밀리", "스위트", "룸타입"],
+      "blog": "https://blog.naver.com/todayromi/224535845765"
+    },
+    {
+      "kind": "FLIGHT",
+      "kind_ko": "항공권",
+      "city": "항공권",
+      "title": "스카이스캐너 땡처리 항공권 최저가",
+      "desc": "출발 임박 항공권을 여러 업체 가격으로 한 번에 비교",
+      "url": "https://skyscanner.pxf.io/L0brAV",
+      "partner": "스카이스캐너",
+      "cta": "특가 보기",
+      "keywords": ["스카이스캐너", "땡처리", "항공권", "최저가", "막바지"],
+      "blog": "https://blog.naver.com/todayromi/224492063703"
+    },
+    {
+      "kind": "STAY",
+      "kind_ko": "숙소",
+      "city": "제주",
+      "title": "제주 썬호텔",
+      "desc": "공항 차로 7분 · 5성 · 사우나 무료 · 평일 13만 원대~",      "url": "https://3ha.in/r/1119528",
+      "partner": "아고다",
+      "cta": "객실 보기",
+      "keywords": ["제주", "썬호텔", "제주공항", "5성급", "사우나"],
+      "blog": "https://blog.naver.com/todayromi/224522527886"
+    },
+    {
+      "kind": "TICKET",
+      "kind_ko": "티켓",
+      "city": "도쿄",
+      "title": "산리오 퓨로랜드",
+      "desc": "날짜별 티켓 가격·그리팅·운영 시간까지 한눈에 정리",
+      "url": "https://3ha.in/r/1195671",
+      "partner": "트립닷컴",
+      "cta": "티켓 보기",
+      "keywords": ["산리오", "퓨로랜드", "도쿄", "다마", "티켓", "그리팅"],
+      "blog": "https://blog.naver.com/todayromi/224535198367"
+    },
+    {
+      "kind": "STAY",
+      "kind_ko": "숙소",
+      "city": "푸꾸옥",
+      "title": "뉴 월드 푸꾸옥",
+      "desc": "전 객실 풀빌라 5성 · 평점 4.5 · 무료 워터파크",
+      "url": "https://myrealt.rip/18dQf68",
+      "partner": "마이리얼트립",
+      "cta": "객실 보기",
+      "keywords": ["뉴월드", "푸꾸옥", "풀빌라", "워터파크", "가든풀빌라"],
+      "blog": "https://blog.naver.com/todayromi/224537980981"
+    },
+    {
+      "kind": "COUPON",
+      "kind_ko": "쿠폰",
+      "city": "쿠폰",
+      "title": "마이리얼트립 할인쿠폰 코드 등록",
+      "desc": "예약 전에 쿠폰 코드 미리 등록하고 추가 할인 받기",
+      "url": "https://myrealt.rip/1D8q378",
+      "partner": "마이리얼트립",
+      "cta": "쿠폰 등록",
+      "keywords": ["마이리얼트립", "쿠폰", "할인코드", "프로모션"],
+      "blog": "https://blog.naver.com/todayromi/224537980981"
+    }
+  ]
+}
