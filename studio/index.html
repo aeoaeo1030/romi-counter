@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>블로그 초안 스튜디오</title>
+  <meta name="description" content="자료를 넣으면 제목·본문·표·해시태그까지, 블로그 1차 초안을 뽑아 주는 내 키(BYOK) 기반 글쓰기 스튜디오">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F26D5B'/%3E%3Cpath d='M18 44l4-12 18-18a3 3 0 014 4L26 36l-8 8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1>블로그 초안 스튜디오</h1>
+        <p class="brand-sub">자료 넣고 · 1차 초안 뽑고 · 타이퍼로 입력</p>
+      </div>
+    </div>
+    <span class="secure-pill" title="API 키는 이 브라우저에만 저장되고, 선택한 AI 제공사로만 전송됩니다.">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      내 키로만 호출 · BYOK
+    </span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ─────────────── 입력 컬럼 ─────────────── -->
+  <section class="col col-input" aria-label="입력">
+
+    <div class="card" id="card-input">
+      <div class="card-head">
+        <span class="step">1</span>
+        <h2>글감 입력</h2>
+      </div>
+
+      <div class="field">
+        <span class="label" id="typeLabel">글 유형</span>
+        <div class="seg-grid seg-2" role="radiogroup" aria-labelledby="typeLabel" id="typeGroup">
+          <button type="button" class="seg-btn is-on" data-type="stay" role="radio" aria-checked="true">여행 숙소</button>
+          <button type="button" class="seg-btn" data-type="tour" role="radio" aria-checked="false">투어·티켓</button>
+          <button type="button" class="seg-btn" data-type="flight" role="radio" aria-checked="false">항공권·특가</button>
+          <button type="button" class="seg-btn" data-type="general" role="radio" aria-checked="false">일반 정보·리뷰</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="mainKeyword">핵심 키워드 <em class="req">필수</em></label>
+        <input type="text" id="mainKeyword" autocomplete="off" placeholder="예: 오사카 우메다 호텔">
+        <p class="hint">제목과 본문에 자연스럽게 들어갈 대표 검색어</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="subKeywords">보조 키워드 <span class="opt">선택</span></label>
+        <input type="text" id="subKeywords" autocomplete="off" placeholder="쉼표로 구분 (예: 오사카 호텔 추천, 난바 숙소)">
+      </div>
+
+      <div class="field">
+        <label class="label" for="links">상품 링크 · 참고 URL <span class="opt">선택</span></label>
+        <textarea id="links" rows="2" spellcheck="false" placeholder="한 줄에 하나씩 붙여넣기"></textarea>
+        <p class="hint notice">링크 내용은 자동으로 읽어오지 않아요. (브라우저 보안·CORS 제약) 상품 페이지에서 복사한 가격·일정·포함 사항은 아래 <b>원본 자료</b> 칸에 붙여넣어 주세요. 링크는 초안 JSON에 함께 저장돼요.</p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label class="label" for="source">원본 자료 붙여넣기</label>
+          <span class="counter" id="sourceCount">0자</span>
+        </div>
+        <textarea id="source" rows="6" placeholder="가격, 일정, 포함/불포함, 후기, 체크사항 등을 그대로 붙여넣으세요.&#10;예) 위치: 난바역 도보 5분&#10;가격: 1박 12만 원대&#10;조식 포함"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="label" id="toneLabel">톤</span>
+        <div class="seg-grid seg-3" role="radiogroup" aria-labelledby="toneLabel" id="toneGroup">
+          <button type="button" class="seg-btn tone is-on" data-tone="friendly" role="radio" aria-checked="true">
+            <span class="seg-main">친근한 해요체</span><span class="seg-sub">모바일 줄바꿈</span>
+          </button>
+          <button type="button" class="seg-btn tone" data-tone="info" role="radio" aria-checked="false">
+            <span class="seg-main">담백한 정보형</span><span class="seg-sub">~입니다체</span>
+          </button>
+          <button type="button" class="seg-btn tone" data-tone="honest" role="radio" aria-checked="false">
+            <span class="seg-main">솔직한 비교형</span><span class="seg-sub">장단점 함께</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="toggle-row">
+          <div>
+            <span class="label">공정위 문구 자동 삽입</span>
+            <p class="hint">제휴·광고 표시 문구를 본문 맨 위에 넣어요</p>
+          </div>
+          <label class="switch" aria-label="공정위 문구 자동 삽입">
+            <input type="checkbox" id="disclosureOn" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <input type="text" id="disclosureText" class="disclosure-input" value="이 포스팅은 제휴 마케팅 활동의 일환으로, 구매 시 일정액의 수수료를 제공받을 수 있습니다." aria-label="공정위 문구 내용">
+      </div>
+
+      <div class="field field-last">
+        <span class="label" id="lenLabel">목표 글자수</span>
+        <div class="seg-grid seg-3" role="radiogroup" aria-labelledby="lenLabel" id="lenGroup">
+          <button type="button" class="seg-btn" data-len="1200" role="radio" aria-checked="false">1,200자</button>
+          <button type="button" class="seg-btn is-on" data-len="1800" role="radio" aria-checked="true">1,800자</button>
+          <button type="button" class="seg-btn" data-len="2500" role="radio" aria-checked="false">2,500자</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────── AI 엔진 ─────────────── -->
+    <div class="card" id="card-engine">
+      <div class="card-head">
+        <span class="step">2</span>
+        <h2>AI 엔진</h2>
+        <span class="mini-tag">BYOK</span>
+      </div>
+
+      <div class="field">
+        <span class="label" id="providerLabel">제공사</span>
+        <div class="seg-grid seg-3" role="radiogroup" aria-labelledby="providerLabel" id="providerGroup">
+          <button type="button" class="seg-btn" data-provider="openai" role="radio" aria-checked="false">OpenAI <span class="seg-sub-inline">GPT</span></button>
+          <button type="button" class="seg-btn" data-provider="anthropic" role="radio" aria-checked="false">Anthropic <span class="seg-sub-inline">Claude</span></button>
+          <button type="button" class="seg-btn is-on" data-provider="gemini" role="radio" aria-checked="true">Google <span class="seg-sub-inline">Gemini</span></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="modelInput">모델명</label>
+        <input type="text" id="modelInput" list="modelList" autocomplete="off" spellcheck="false" placeholder="모델 ID 입력 또는 목록에서 선택">
+        <datalist id="modelList"></datalist>
+        <p class="hint" id="modelHint"></p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="apiKey">API 키</label>
+        <div class="key-wrap">
+          <input type="password" id="apiKey" autocomplete="off" spellcheck="false" placeholder="sk-... / AIza...">
+          <button type="button" id="toggleKey" class="eye-btn" aria-label="API 키 보기" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <label class="check"><input type="checkbox" id="rememberKey" checked> 이 브라우저에만 저장 (localStorage)</label>
+        <p class="hint">키는 서버로 보내지 않고 선택한 제공사의 API로만 바로 전송돼요. 공용 PC에서는 저장을 끄세요.</p>
+      </div>
+
+      <details class="adv">
+        <summary>고급 · API 주소 바꾸기 (프록시용)</summary>
+        <div class="adv-body">
+          <label class="label" for="baseUrl">API 기본 주소 <span class="opt">선택</span></label>
+          <input type="url" id="baseUrl" autocomplete="off" spellcheck="false" placeholder="비우면 공식 주소 사용">
+          <p class="hint">회사·학교 네트워크에서 막히거나 프록시를 쓸 때만 입력하세요. 예: OpenAI 호환 프록시 <code>https://my-proxy.example.com/v1</code></p>
+        </div>
+      </details>
+
+      <div class="engine-actions">
+        <button type="button" id="btnGenerate" class="btn primary btn-lg">
+          <span class="btn-label">초안 생성하기</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <div class="row-2">
+          <button type="button" id="btnDemo" class="btn ghost">데모 샘플 생성</button>
+          <button type="button" id="btnCopyPrompt" class="btn ghost">복붙용 프롬프트 복사</button>
+        </div>
+      </div>
+      <p class="hint center">키 없이도 <b>데모 샘플</b>로 화면 전체를 먼저 체험할 수 있어요. 클로바X·ChatGPT 등 무료 AI에는 <b>복붙용 프롬프트</b>를 붙여넣고, 돌아온 JSON을 결과 칸 아래 <b>JSON 붙여넣기</b>에 넣으면 돼요.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────── 결과 컬럼 ─────────────── -->
+  <section class="col col-result" aria-label="결과">
+
+    <div class="card result-card" id="card-result">
+      <div class="card-head">
+        <span class="step">3</span>
+        <h2>초안 결과</h2>
+        <span class="result-state" id="resultState">대기 중</span>
+      </div>
+
+      <div id="emptyState" class="empty">
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </div>
+        <h3>아직 초안이 없어요</h3>
+        <p>왼쪽에서 글감을 넣고 <b>초안 생성하기</b>를 누르거나,<br>키 없이 <b>데모 샘플 생성</b>으로 먼저 체험해 보세요.</p>
+      </div>
+
+      <div id="resultBody" hidden>
+        <div class="stats" id="stats">
+          <div class="stat"><span class="stat-k">공백 포함</span><b id="statWith">0자</b></div>
+          <div class="stat"><span class="stat-k">공백 제외</span><b id="statWithout">0자</b></div>
+          <div class="stat"><span class="stat-k">소제목</span><b id="statHeads">0개</b></div>
+          <div class="stat"><span class="stat-k">예상 읽기</span><b id="statRead">약 1분</b></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h3>제목 후보 3개</h3>
+            <span class="hint">누르면 복사 + 대표 제목으로 선택</span>
+          </div>
+          <ol class="title-list" id="titleList"></ol>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h3>모바일 복붙용 본문 미리보기</h3>
+            <div class="mini-actions">
+              <button type="button" class="mini" data-copy="bodyText">텍스트 복사</button>
+              <button type="button" class="mini" data-copy="bodyHtml">HTML 복사</button>
+            </div>
+          </div>
+          <article class="preview" id="preview"></article>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h3>해시태그 <span id="hashtagCount" class="soft">10개</span></h3>
+            <button type="button" class="mini" data-copy="hashtags">복사</button>
+          </div>
+          <div class="tags" id="hashtags"></div>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" id="btnCopyAll" class="btn primary">복붙용 전체 복사</button>
+          <button type="button" id="btnJson" class="btn secondary">타이퍼용 JSON 다운로드</button>
+          <button type="button" id="btnSave" class="btn ghost">초안 임시저장</button>
+        </div>
+
+        <button type="button" id="btnBirdPrompt" class="btn bird">
+          <span class="bird-emoji" aria-hidden="true">🐦</span> 네이버 버드(Bird)용 요청문 복사
+        </button>
+        <p class="hint bird-hint">네이버 <b>버드(Bird)</b>에 붙여넣으면 <b>발행하지 말고 '임시저장'까지만</b> 하도록 지시문과 함께<br>지금 원고(제목·공정위 문구·소제목·표·문단·해시태그)와 원본 자료 메모가 통째로 들어 있어요.<br>버드가 실제로 지원하는 서식(<b>라인&amp;따옴표 인용구 · 2열 표 · 연노랑 형광펜+굵은 글씨 · 짧은 가운데 정렬 문단</b>) 그대로 지시해요.</p>
+
+        <details class="raw-json">
+          <summary>타이퍼 JSON 미리보기 (표준 스키마 blog-draft/v1)</summary>
+          <pre id="jsonPreview"></pre>
+        </details>
+      </div>
+
+      <details class="paste-json" id="pastePanel">
+        <summary>외부 AI가 준 JSON 붙여넣어 불러오기 (클로바X 등 무료 경로)</summary>
+        <div class="paste-body">
+          <textarea id="jsonPaste" rows="4" spellcheck="false" placeholder='{"titles":["제목1","제목2","제목3"],"categoryHint":"여행 > 숙소","blocks":[{"type":"paragraph","text":"..."}],"hashtags":["#태그"]}'></textarea>
+          <button type="button" id="btnImportJson" class="btn secondary btn-sm">이 JSON으로 초안 만들기</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card history-card" id="card-history">
+      <div class="card-head">
+        <span class="step step-soft" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+        </span>
+        <h2>임시저장 목록</h2>
+        <span class="count-pill" id="historyCount">0</span>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <p id="historyEmpty" class="hint history-empty">저장한 초안이 여기에 쌓여요. (이 브라우저에만 보관)</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
