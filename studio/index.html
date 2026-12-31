@@ -21,10 +21,16 @@
         <p class="brand-sub">자료 넣고 · 1차 초안 뽑고 · 타이퍼로 입력</p>
       </div>
     </div>
-    <span class="secure-pill" title="API 키는 이 브라우저에만 저장되고, 선택한 AI 제공사로만 전송됩니다.">
-      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      내 키로만 호출 · BYOK
-    </span>
+    <div class="topbar-right">
+      <span class="bridge-pill" id="bridgePill" hidden title="크롬 확장 '블로그 초안 스튜디오 브리지'가 보낸 페이지 자료를 기다리는 중이에요.">
+        <span class="bridge-dot" aria-hidden="true"></span>
+        <span class="bridge-pill-text" id="bridgePillText">확장에서 보낸 자료를 기다리는 중…</span>
+      </span>
+      <span class="secure-pill" title="API 키는 이 브라우저에만 저장되고, 선택한 AI 제공사로만 전송됩니다.">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        내 키로만 호출 · BYOK
+      </span>
+    </div>
   </div>
 </header>
 

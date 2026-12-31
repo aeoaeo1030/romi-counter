@@ -163,7 +163,7 @@
       "resultState", "emptyState", "resultBody", "statWith", "statWithout", "statHeads", "statRead",
       "titleList", "preview", "hashtags", "hashtagCount", "btnCopyAll", "btnJson", "btnSave",
       "jsonPreview", "jsonPaste", "btnImportJson", "pastePanel", "btnBirdPrompt", "historyList", "historyCount",
-      "historyEmpty", "toast"
+      "historyEmpty", "toast", "card-input", "bridgePill", "bridgePillText"
     ];
     ids.forEach((id) => { el[id] = document.getElementById(id); });
   }
@@ -1830,12 +1830,12 @@
   // 13. 클립보드 · 토스트
   // ────────────────────────────────────────────────────────────
   let toastTimer = null;
-  function toast(msg, isError) {
+  function toast(msg, isError, duration) {
     el.toast.textContent = msg;
     el.toast.classList.toggle("is-error", !!isError);
     el.toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => el.toast.classList.remove("show"), duration || 2400);
   }
 
   async function copyText(text) {
@@ -1882,6 +1882,182 @@
     if (ok) toast(okMsg);
     else toast("복사에 실패했어요. 길게 눌러 직접 복사해 주세요.", true);
     return ok;
+  }
+
+  // ────────────────────────────────────────────────────────────
+  // 13-B. 크롬 확장 '블로그 초안 스튜디오 브리지' 수신
+  //   · 확장 background.js 가 스튜디오 탭에 주입되어
+  //     window.postMessage({ source:"blog-draft-bridge", payload }) 를 최대 5회 보냄
+  //   · 받으면 글 유형·키워드·링크·원본 자료를 자동으로 채우고,
+  //     "blog-draft-studio-ack" 를 회신해 확장의 재전송을 멈추게 함
+  // ────────────────────────────────────────────────────────────
+  const BRIDGE_SOURCE = "blog-draft-bridge";
+  const BRIDGE_ACK = "blog-draft-studio-ack";
+  const BRIDGE_TOAST = "페이지 자료를 자동으로 불러왔어요! 확인 후 초안을 생성해 보세요.";
+  const BRIDGE_SITE_NAMES = [
+    "아고다", "agoda", "부킹닷컴", "booking.com", "booking", "여기어때", "야놀자", "마이리얼트립", "myrealtrip",
+    "스카이스캐너", "skyscanner", "호텔스닷컴", "hotels.com", "익스피디아", "expedia", "trip.com", "트립닷컴",
+    "클룩", "klook", "겟유어가이드", "getyourguide", "kkday", "네이버", "naver", "다음", "daum", "쿠팡", "coupang",
+    "에어비앤비", "airbnb", "인터파크투어", "인터파크", "티몬", "위메프", "하나투어", "모두투어", "노랑풍선",
+    "호텔스컴바인", "트리바고", "trivago", "키자니아"
+  ];
+  let lastBridgeId = "";
+  let bridgeFlashTimer = null;
+
+  function bridgeStr(v, max) {
+    const s = str(v);
+    return max && s.length > max ? s.slice(0, max) : s;
+  }
+
+  function isBridgeSiteName(raw) {
+    const t = String(raw || "").toLowerCase().replace(/\s+/g, " ")
+      .replace(/(공식\s*홈페이지|공식\s*사이트|공식|예약\s*바로가기|예약|앱|어플)$/g, "")
+      .trim();
+    if (!t) return false;
+    const names = BRIDGE_SITE_NAMES.map((n) => n.toLowerCase());
+    const all = names.concat(names.map((n) => n + ".com"));
+    for (const n of all) { if (t === n) return true; }
+    let rest = t;
+    for (const n of all) rest = rest.split(n).join(" ");
+    rest = rest.replace(/[\s·.\-_|/]/g, "");
+    return rest.length === 0;
+  }
+
+  // 페이지 제목에서 핵심 키워드 후보를 깔끔하게 정제
+  function cleanKeywordFromTitle(title) {
+    let s = String(title == null ? "" : title).replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    // 1) "제목 | 사이트명", "제목 - 사이트명" 같은 꼬리·머리 분리
+    const parts = s.split(/\s*(?:[|｜]|::|›|»|→|\s[-–—]\s)\s*/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1) {
+      const named = parts.filter((p) => !isBridgeSiteName(p));
+      const pool = named.length ? named : parts;
+      s = pool.slice().sort((a, b) => b.length - a.length)[0] || s;
+    }
+    // 2) "아고다: 오사카 호텔" 처럼 앞에 붙은 사이트명 제거
+    const prefix = s.match(/^([^\s:：]{1,16})\s*[:：]\s*(.+)$/);
+    if (prefix && isBridgeSiteName(prefix[1])) s = prefix[2];
+    // 3) 괄호·기호·이모지 정리
+    s = s.replace(/[\[\]【】()（）<>《》「」『』]/g, " ");
+    s = s.replace(/[^\p{L}\p{N}\s%+]/gu, " ");
+    // 4) 끝에 붙은 홍보성 단어 제거
+    const tail = /(?:\s*(?:공식\s*홈페이지|공식\s*사이트|공식|예약\s*바로가기|예약|최저가\s*보장|최저가|할인\s*특가|특가|할인|추천|후기|리뷰|베스트|순위|모음|총정리|정리))+$/;
+    let prev;
+    do { prev = s; s = s.replace(tail, "").trim(); } while (s !== prev);
+    s = s.replace(/\s+/g, " ").trim();
+    if (s.length > 40) {
+      const cut = s.slice(0, 40);
+      const sp = cut.lastIndexOf(" ");
+      s = (sp > 15 ? cut.slice(0, sp) : cut).trim();
+    }
+    return s;
+  }
+
+  function formatBridgeSource(payload) {
+    const lines = [];
+    lines.push("[페이지에서 자동으로 불러온 자료]");
+    const title = bridgeStr(payload.title, 300);
+    if (title) lines.push("제목: " + title);
+    const url = bridgeStr(payload.url, 2000);
+    if (url) lines.push("URL: " + url);
+    const desc = bridgeStr(payload.metaDescription, 600);
+    if (desc) lines.push("요약: " + desc);
+    const hints = Array.isArray(payload.hints)
+      ? payload.hints.slice(0, 24).map((h) => bridgeStr(h, 200)).filter(Boolean)
+      : [];
+    if (hints.length) {
+      lines.push("");
+      lines.push("[가격·날짜·위치 힌트]");
+      hints.forEach((h) => lines.push("- " + h));
+    }
+    const body = bridgeStr(payload.bodyText, 8000);
+    if (body) {
+      lines.push("");
+      lines.push("[본문 정리]");
+      lines.push(body);
+    }
+    const imgCount = Number(payload.imageCount) || 0;
+    if (imgCount > 0) lines.push("", "(참고: 페이지 이미지 " + imgCount + "장 — 이미지는 복사하지 않았어요)");
+    if (lines.length <= 1) return "";
+    return lines.join("\n");
+  }
+
+  function showBridgePill(mode) {
+    if (!el.bridgePill) return;
+    el.bridgePill.hidden = false;
+    el.bridgePill.classList.toggle("is-done", mode === "done");
+    if (el.bridgePillText) {
+      el.bridgePillText.textContent = mode === "done" ? "페이지 자료 도착 ✓" : "확장에서 보낸 자료를 기다리는 중…";
+    }
+    if (el.bridgePill && mode === "done") {
+      el.bridgePill.title = "크롬 확장 '블로그 초안 스튜디오 브리지'가 보낸 페이지 자료를 불러왔어요.";
+    }
+  }
+
+  function flashInputCard() {
+    const card = el["card-input"];
+    if (!card) return;
+    card.classList.remove("is-flash");
+    void card.offsetWidth; // 애니메이션 재시작
+    card.classList.add("is-flash");
+    if (bridgeFlashTimer) clearTimeout(bridgeFlashTimer);
+    bridgeFlashTimer = setTimeout(() => card.classList.remove("is-flash"), 1900);
+  }
+
+  function applyBridgePayload(payload) {
+    if (!payload || typeof payload !== "object") return false;
+    const id = bridgeStr(payload.id, 80);
+    if (id && id === lastBridgeId) {
+      // 같은 자료가 재전송된 경우: 다시 채우지 않고 표시만 갱신
+      showBridgePill("done");
+      return true;
+    }
+
+    // 1) 글 유형 자동 선택
+    const typeKey = TYPES[payload.typeGuess] ? payload.typeGuess : "general";
+    state.type = typeKey;
+    setSegOn(el.typeGroup, "type", state.type);
+
+    // 2) 핵심 키워드 — 비어 있을 때만 제목에서 정제해 제안
+    if (!(el.mainKeyword.value || "").trim()) {
+      const kw = cleanKeywordFromTitle(payload.title || "");
+      if (kw) {
+        el.mainKeyword.value = kw;
+        el.mainKeyword.classList.remove("is-error");
+      }
+    }
+
+    // 3) 상품 링크 · 참고 URL
+    const url = bridgeStr(payload.url, 2000);
+    if (url && /^https?:\/\//i.test(url)) {
+      const cur = (el.links.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!cur.includes(url)) cur.push(url);
+      el.links.value = cur.join("\n");
+    }
+
+    // 4) 원본 자료 (메타 요약 + 힌트 + 정리된 본문)
+    const block = formatBridgeSource(payload);
+    if (block) {
+      const cur = (el.source.value || "").trim();
+      el.source.value = cur ? cur + "\n\n" + block : block;
+      updateSourceCount();
+    }
+
+    saveSettings();
+    if (id) lastBridgeId = id;
+    showBridgePill("done");
+    flashInputCard();
+    toast(BRIDGE_TOAST, false, 4200);
+    return true;
+  }
+
+  function onBridgeMessage(event) {
+    if (!event || event.source !== window) return;
+    const data = event.data;
+    if (!data || typeof data !== "object" || data.source !== BRIDGE_SOURCE) return;
+    // ack 를 먼저 회신해 확장의 재전송을 멈춤
+    try { event.source.postMessage({ source: BRIDGE_ACK }, "*"); } catch (e) {}
+    try { applyBridgePayload(data.payload); } catch (e) { /* 잘못된 자료는 조용히 무시 */ }
   }
 
   // ────────────────────────────────────────────────────────────
@@ -2406,6 +2582,10 @@
     syncUIFromState();
     renderHistory();
     bindEvents();
+    window.addEventListener("message", onBridgeMessage);
+    try {
+      if (new URLSearchParams(location.search).get("from") === "bridge") showBridgePill("waiting");
+    } catch (e) {}
     document.body.dataset.ready = "true";
   }
 
