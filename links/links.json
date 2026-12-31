@@ -10,8 +10,16 @@
       "url": "https://myrealt.rip/17gvmc9",
       "partner": "마이리얼트립",
       "cta": "예약하러 가기",
-      "keywords": ["바나힐", "호이안", "다낭", "원데이 투어", "한국어 가이드"],
-      "blog": "https://blog.naver.com/todayromi/224534205471"
+      "keywords": [
+        "바나힐",
+        "호이안",
+        "다낭",
+        "원데이 투어",
+        "한국어 가이드"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224534205471",
+      "thumb": "assets/thumbs/01-danang.jpg",
+      "sub": "마이리얼트립 · 76,342원~"
     },
     {
       "kind": "STAY",
@@ -22,8 +30,16 @@
       "url": "https://myrealt.rip/153bFe8",
       "partner": "마이리얼트립",
       "cta": "객실 보기",
-      "keywords": ["카시아", "속초", "패밀리", "스위트", "룸타입"],
-      "blog": "https://blog.naver.com/todayromi/224535845765"
+      "keywords": [
+        "카시아",
+        "속초",
+        "패밀리",
+        "스위트",
+        "룸타입"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224535845765",
+      "thumb": "assets/thumbs/02-cassia.jpg",
+      "sub": "마이리얼트립 · 룸타입별 요금 비교"
     },
     {
       "kind": "FLIGHT",
@@ -34,19 +50,36 @@
       "url": "https://skyscanner.pxf.io/L0brAV",
       "partner": "스카이스캐너",
       "cta": "특가 보기",
-      "keywords": ["스카이스캐너", "땡처리", "항공권", "최저가", "막바지"],
-      "blog": "https://blog.naver.com/todayromi/224492063703"
+      "keywords": [
+        "스카이스캐너",
+        "땡처리",
+        "항공권",
+        "최저가",
+        "막바지"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224492063703",
+      "thumb": "assets/thumbs/03-skyscanner.jpg",
+      "sub": "스카이스캐너 · 출발 임박 최저가"
     },
     {
       "kind": "STAY",
       "kind_ko": "숙소",
       "city": "제주",
       "title": "제주 썬호텔",
-      "desc": "공항 차로 7분 · 5성 · 사우나 무료 · 평일 13만 원대~",      "url": "https://3ha.in/r/1119528",
+      "desc": "공항 차로 7분 · 5성 · 사우나 무료 · 평일 13만 원대~",
+      "url": "https://3ha.in/r/1119528",
       "partner": "아고다",
       "cta": "객실 보기",
-      "keywords": ["제주", "썬호텔", "제주공항", "5성급", "사우나"],
-      "blog": "https://blog.naver.com/todayromi/224522527886"
+      "keywords": [
+        "제주",
+        "썬호텔",
+        "제주공항",
+        "5성급",
+        "사우나"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224522527886",
+      "thumb": "assets/thumbs/04-jeju-sun.jpg",
+      "sub": "아고다 · 공항 차로 7분 · 13만원대~"
     },
     {
       "kind": "TICKET",
@@ -57,8 +90,17 @@
       "url": "https://3ha.in/r/1195671",
       "partner": "트립닷컴",
       "cta": "티켓 보기",
-      "keywords": ["산리오", "퓨로랜드", "도쿄", "다마", "티켓", "그리팅"],
-      "blog": "https://blog.naver.com/todayromi/224535198367"
+      "keywords": [
+        "산리오",
+        "퓨로랜드",
+        "도쿄",
+        "다마",
+        "티켓",
+        "그리팅"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224535198367",
+      "thumb": "assets/thumbs/05-sanrio.jpg",
+      "sub": "트립닷컴 · 날짜별 티켓 가격"
     },
     {
       "kind": "STAY",
@@ -69,8 +111,16 @@
       "url": "https://myrealt.rip/18dQf68",
       "partner": "마이리얼트립",
       "cta": "객실 보기",
-      "keywords": ["뉴월드", "푸꾸옥", "풀빌라", "워터파크", "가든풀빌라"],
-      "blog": "https://blog.naver.com/todayromi/224537980981"
+      "keywords": [
+        "뉴월드",
+        "푸꾸옥",
+        "풀빌라",
+        "워터파크",
+        "가든풀빌라"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224537980981",
+      "thumb": "assets/thumbs/06-phuquoc.jpg",
+      "sub": "마이리얼트립 · 풀빌라 5성 · 4.5"
     },
     {
       "kind": "COUPON",
@@ -81,8 +131,15 @@
       "url": "https://myrealt.rip/1D8q378",
       "partner": "마이리얼트립",
       "cta": "쿠폰 등록",
-      "keywords": ["마이리얼트립", "쿠폰", "할인코드", "프로모션"],
-      "blog": "https://blog.naver.com/todayromi/224537980981"
+      "keywords": [
+        "마이리얼트립",
+        "쿠폰",
+        "할인코드",
+        "프로모션"
+      ],
+      "blog": "https://blog.naver.com/todayromi/224537980981",
+      "thumb": "assets/thumbs/07-coupon.jpg",
+      "sub": "마이리얼트립 · 예약 전 쿠폰 등록"
     }
   ]
 }
